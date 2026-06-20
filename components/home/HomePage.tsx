@@ -173,6 +173,7 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Testimonials Section */}
       <div className="section sec-testimonials">
         <div className="container">
           <div className="row mb-5 align-items-center">
@@ -195,12 +196,12 @@ export function HomePage() {
             <div className="testimonial-slider">
               <div className="item">
                 <div className="testimonial">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/person_1-min.jpg"
-                    alt=""
-                    className="img-fluid rounded-circle w-25 mb-4"
-                  />
+                  {/* Testimonial User Icon */}
+                  <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style={{ width: '80px', height: '80px', color: '#6c757d' }}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
+                      <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                    </svg>
+                  </div>
                   <div className="rate">
                     <span className="icon-star text-warning" />
                     <span className="icon-star text-warning" />
@@ -220,12 +221,12 @@ export function HomePage() {
               </div>
               <div className="item">
                 <div className="testimonial">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/person_2-min.jpg"
-                    alt=""
-                    className="img-fluid rounded-circle w-25 mb-4"
-                  />
+                  {/* Testimonial User Icon */}
+                  <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style={{ width: '80px', height: '80px', color: '#6c757d' }}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
+                      <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                    </svg>
+                  </div>
                   <div className="rate">
                     <span className="icon-star text-warning" />
                     <span className="icon-star text-warning" />
@@ -245,12 +246,12 @@ export function HomePage() {
               </div>
               <div className="item">
                 <div className="testimonial">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/person_3-min.jpg"
-                    alt=""
-                    className="img-fluid rounded-circle w-25 mb-4"
-                  />
+                  {/* Testimonial User Icon */}
+                  <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style={{ width: '80px', height: '80px', color: '#6c757d' }}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
+                      <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                    </svg>
+                  </div>
                   <div className="rate">
                     <span className="icon-star text-warning" />
                     <span className="icon-star text-warning" />
@@ -270,12 +271,12 @@ export function HomePage() {
               </div>
               <div className="item">
                 <div className="testimonial">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/person_4-min.jpg"
-                    alt=""
-                    className="img-fluid rounded-circle w-25 mb-4"
-                  />
+                  {/* Testimonial User Icon */}
+                  <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style={{ width: '80px', height: '80px', color: '#6c757d' }}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
+                      <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                    </svg>
+                  </div>
                   <div className="rate">
                     <span className="icon-star text-warning" />
                     <span className="icon-star text-warning" />
@@ -406,6 +407,7 @@ export function HomePage() {
         </div>
       </div>
 
+      {/* Agents Section */}
       <div className="section section-5 bg-light">
         <div className="container">
           <div className="row justify-content-center text-center mb-5">
@@ -419,14 +421,17 @@ export function HomePage() {
           </div>
           <div className="row">
             <div className="col-sm-6 col-md-6 col-lg-4 mb-5 mb-lg-0">
-              <div className="h-100 person">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/person_1-min.jpg" alt="James Kariuki" className="img-fluid" />
+              <div className="h-100 person text-center p-4">
+                <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mx-auto mb-4" style={{ width: '120px', height: '120px', color: '#6c757d' }}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
+                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                  </svg>
+                </div>
                 <div className="person-contents">
                   <h2 className="mb-0">
                     <Link href="/contact">James Kariuki</Link>
                   </h2>
-                  <span className="meta d-block mb-3">Nairobi sales lead</span>
+                  <span className="meta d-block mb-3 text-muted">Nairobi sales lead</span>
                   <p>
                     Focuses on Kilimani, Lavington, and Karen. Helps first-time buyers understand mortgage options with
                     local banks.
@@ -434,31 +439,39 @@ export function HomePage() {
                 </div>
               </div>
             </div>
+
             <div className="col-sm-6 col-md-6 col-lg-4 mb-5 mb-lg-0">
-              <div className="h-100 person">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/person_2-min.jpg" alt="Grace Akinyi" className="img-fluid" />
+              <div className="h-100 person text-center p-4">
+                <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mx-auto mb-4" style={{ width: '120px', height: '120px', color: '#6c757d' }}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
+                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                  </svg>
+                </div>
                 <div className="person-contents">
                   <h2 className="mb-0">
                     <Link href="/contact">Grace Akinyi</Link>
                   </h2>
-                  <span className="meta d-block mb-3">Coastal &amp; rental specialist</span>
+                  <span className="meta d-block mb-3 text-muted">Coastal &amp; rental specialist</span>
                   <p>
-                    Nyali, Diani, and Old Town Mombasa lettings. Supports expats and local firms with furnished and
+                    Nyali, diani, and Old Town Mombasa lettings. Supports expats and local firms with furnished and
                     unfurnished stock.
                   </p>
                 </div>
               </div>
             </div>
+
             <div className="col-sm-6 col-md-6 col-lg-4 mb-5 mb-lg-0">
-              <div className="h-100 person">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/person_3-min.jpg" alt="Brian Otieno" className="img-fluid" />
+              <div className="h-100 person text-center p-4">
+                <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mx-auto mb-4" style={{ width: '120px', height: '120px', color: '#6c757d' }}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
+                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                  </svg>
+                </div>
                 <div className="person-contents">
                   <h2 className="mb-0">
                     <Link href="/contact">Brian Otieno</Link>
                   </h2>
-                  <span className="meta d-block mb-3">Western Kenya &amp; plots</span>
+                  <span className="meta d-block mb-3 text-muted">Western Kenya &amp; plots</span>
                   <p>
                     Land and housing around Kisumu, Kakamega, and the lakeshore. Experienced with agricultural conversions
                     and peri-urban growth corridors.
