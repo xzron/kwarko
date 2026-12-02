@@ -24,6 +24,7 @@ Kwarko is a modern real-estate website built with Next.js and React. It showcase
 - [AOS](https://michalsnik.github.io/aos/) — scroll animations
 - [Tiny Slider](https://github.com/ganlanyuan/tiny-slider) — carousels
 - [React Icons](https://react-icons.github.io/react-icons/) — icon library
+- [pnpm](https://pnpm.io/) — package manager
 
 ## Project Structure
 
@@ -51,20 +52,26 @@ styles/           # Additional styles
 ### Prerequisites
 
 - Node.js 20 or newer
-- npm
+- pnpm
+
+If pnpm isn't installed, enable it with Corepack:
+
+```bash
+corepack enable pnpm
+```
 
 ### Installation
 
 ```bash
 git clone https://github.com/xzron/kwarko.git
 cd kwarko
-npm install
+pnpm install
 ```
 
 ### Development
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Open http://localhost:3000 in your browser.
@@ -73,16 +80,16 @@ Open http://localhost:3000 in your browser.
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the Next.js development server |
-| `npm run build` | Create a production build |
-| `npm start` | Run the production server |
-| `npm run lint` | Run ESLint |
+| `pnpm dev` | Start the Next.js development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Run the production server |
+| `pnpm lint` | Run ESLint |
 
 ## Production Build
 
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
 ## Deployment
