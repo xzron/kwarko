@@ -1,35 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kwarko
+
+Kwarko is a modern real-estate website built with Next.js and React. It showcases properties, services, company information, contact details, and login/signup experiences through a responsive, polished interface.
+
+**Live demo:** https://kwarko-ruby.vercel.app
+
+## Features
+
+- Property listings and individual property detail pages
+- Responsive navigation and footer
+- About, services, and contact pages
+- Login and signup interfaces
+- Home-page sliders and animated sections
+- AOS scroll animations and animated counters
+- Bootstrap and React Icons integration
+- Responsive Bootstrap-based styling
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org/) — App Router
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Bootstrap 5](https://getbootstrap.com/)
+- [AOS](https://michalsnik.github.io/aos/) — scroll animations
+- [Tiny Slider](https://github.com/ganlanyuan/tiny-slider) — carousels
+- [React Icons](https://react-icons.github.io/react-icons/) — icon library
+
+## Project Structure
+
+```text
+app/
+├── (auth)/       # Login and signup routes
+├── (site)/       # Public pages and property routes
+├── layout.tsx    # Root application layout
+└── globals.css   # Global styles
+components/
+├── auth/         # Authentication components
+├── home/         # Home-page sections
+├── sliders/      # Slider components
+├── SiteNav.tsx   # Site navigation
+└── SiteFooter.tsx# Site footer
+lib/
+├── config.ts     # Shared configuration
+└── listings.ts   # Property listing data
+public/           # Static assets
+styles/           # Additional styles
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/xzron/kwarko.git
+cd kwarko
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm start` | Run the production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Production Build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Kwarko can be deployed directly to [Vercel](https://vercel.com). Import the repository, keep the default Next.js build settings, and deploy.
 
-## Deploy on Vercel
+## Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Contributions are welcome. Please open an issue to discuss a significant change before submitting a pull request.
 
+## License
+
+No license has been specified for this project.
