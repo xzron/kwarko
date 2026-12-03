@@ -1,4 +1,5 @@
-import { LuBuilding2, LuMapPin } from "react-icons/lu";
+import Link from "next/link";
+import { LuBuilding2, LuChevronRight, LuMapPin } from "react-icons/lu";
 import { Card, EmptyState } from "./ui";
 
 export type PropertyRow = {
@@ -10,10 +11,12 @@ export type PropertyRow = {
 };
 
 /** Property cards with an occupancy summary. Used by the manager, landlord and caretaker portals. */
-export function PropertyList({ properties, emptyTitle, emptyText }: {
+export function PropertyList({ properties, emptyTitle, emptyText, hrefBase }: {
   properties: PropertyRow[];
   emptyTitle: string;
   emptyText?: string;
+  /** When set, each card links to `${hrefBase}/${id}`. */
+  hrefBase?: string;
 }) {
   if (properties.length === 0) {
     return (
@@ -32,19 +35,22 @@ export function PropertyList({ properties, emptyTitle, emptyText }: {
         const pct = total ? Math.round((occupied / total) * 100) : 0;
         const location = [p.address, p.city].filter(Boolean).join(", ");
 
-        return (
-          <Card key={p.id} className="flex flex-col gap-5">
+        const card = (
+          <Card className={`flex h-full flex-col gap-5 ${hrefBase ? "transition group-hover:border-clay-100 group-hover:shadow-md" : ""}`}>
             <div className="flex items-start gap-3">
               <span className="grid size-11 flex-none place-items-center rounded-2xl bg-clay-50 text-clay-500">
                 <LuBuilding2 size={20} />
               </span>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <h3 className="truncate font-semibold">{p.name}</h3>
                 <p className="flex items-center gap-1 truncate text-sm text-ink-faint">
                   <LuMapPin size={13} className="flex-none" />
                   {location || "No address yet"}
                 </p>
               </div>
+              {hrefBase && (
+                <LuChevronRight className="mt-1 flex-none text-ink-faint transition group-hover:translate-x-0.5 group-hover:text-clay-500" />
+              )}
             </div>
 
             <div>
@@ -70,6 +76,14 @@ export function PropertyList({ properties, emptyTitle, emptyText }: {
               ))}
             </dl>
           </Card>
+        );
+
+        return hrefBase ? (
+          <Link key={p.id} href={`${hrefBase}/${p.id}`} className="group">
+            {card}
+          </Link>
+        ) : (
+          <div key={p.id}>{card}</div>
         );
       })}
     </div>

@@ -145,7 +145,9 @@ export function Sidebar({ portals, user }: Props) {
                 </span>
               );
             }
-            const active = pathname === item.href;
+            // Overview links match exactly; sections also match their sub-pages.
+            const isOverview = item.href === `/portal/${navPortal?.id}`;
+            const active = pathname === item.href || (!isOverview && pathname.startsWith(`${item.href}/`));
             return (
               <Link
                 key={item.label}

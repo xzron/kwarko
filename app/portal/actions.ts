@@ -33,11 +33,16 @@ export async function createProperty(_prev: FormState, formData: FormData): Prom
 
   const supabase = await createClient();
   // RLS rejects this unless the user is an admin or org-wide manager of org_id.
-  const { error } = await supabase.from("properties").insert({ org_id, name, city, address });
+  const { data, error } = await supabase
+    .from("properties")
+    .insert({ org_id, name, city, address })
+    .select("id")
+    .single();
   if (error) return { error: error.message };
 
-  revalidatePath("/portal/manager");
-  return undefined;
+  // Straight to the new property so units can be added next.
+  revalidatePath("/portal/manager", "layout");
+  redirect(`/portal/manager/properties/${data.id}`);
 }
 
 export async function updateProfile(_prev: FormState, formData: FormData): Promise<FormState & { saved?: boolean }> {
