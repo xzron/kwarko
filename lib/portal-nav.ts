@@ -23,7 +23,7 @@ export const PORTAL_NAV: Record<Portal, NavItem[]> = {
     { label: "Overview", icon: "home", href: "/portal/manager" },
     { label: "Properties", icon: "building", href: "/portal/manager/properties" },
     { label: "Tenants", icon: "users", href: "/portal/manager/tenants" },
-    { label: "Rent & payments", icon: "wallet" },
+    { label: "Rent & payments", icon: "wallet", href: "/portal/manager/payments" },
     { label: "Maintenance", icon: "tool" },
     { label: "Team", icon: "team" },
   ],
@@ -39,7 +39,7 @@ export const PORTAL_NAV: Record<Portal, NavItem[]> = {
   ],
   tenant: [
     { label: "My home", icon: "home", href: "/portal/tenant" },
-    { label: "Pay rent", icon: "wallet" },
+    { label: "Pay rent", icon: "wallet", href: "/portal/tenant/pay" },
     { label: "Requests", icon: "tool" },
   ],
 };

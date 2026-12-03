@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import {
   LuCheck,
+  LuChevronRight,
   LuCircleCheck,
   LuCopy,
   LuIdCard,
@@ -24,7 +26,9 @@ import {
   removeMember,
   type ActionState,
 } from "@/app/portal/manager/properties/actions";
+import { balanceText } from "@/lib/billing";
 import { formatKenyanPhone } from "@/lib/phone";
+import { RecordPaymentToggle } from "./Payments";
 import { Badge, buttonClass, cx, Field, inputClass } from "./ui";
 
 export type Person = { name: string; email: string; phone: string | null };
@@ -38,7 +42,14 @@ export type TenantRecord = {
   /** Pending portal invite, if any. */
   portalInvite: { id: string; email: string } | null;
 };
-export type ActiveLease = { id: string; start_date: string; monthly_rent: number; tenant: TenantRecord };
+export type ActiveLease = {
+  id: string;
+  start_date: string;
+  monthly_rent: number;
+  /** Invoiced − confirmed payments: positive = owed. */
+  balance: number;
+  tenant: TenantRecord;
+};
 export type PendingInvite = {
   id: string;
   email: string;
@@ -287,11 +298,13 @@ function TenantPortal({ propertyId, tenant }: { propertyId: string; tenant: Tena
 }
 
 /** The tenant section under a unit: current tenant, or a "Move in a tenant" button. */
-export function UnitTenancy({ propertyId, unitId, unitRent, lease }: {
+export function UnitTenancy({ propertyId, unitId, unitRent, lease, paymentsNeedApproval }: {
   propertyId: string;
   unitId: string;
   unitRent: number | null;
   lease?: ActiveLease;
+  /** Caretakers: payments they record wait for a manager. */
+  paymentsNeedApproval?: boolean;
 }) {
   const [adding, setAdding] = useState(false);
   const [endState, end, ending] = useActionState(endLease, undefined);
@@ -335,7 +348,25 @@ export function UnitTenancy({ propertyId, unitId, unitRent, lease }: {
             </button>
           </form>
         </div>
-        <TenantPortal propertyId={propertyId} tenant={t} />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link
+            href={`/portal/leases/${lease.id}`}
+            className={cx(
+              "inline-flex items-center gap-0.5 text-xs font-semibold hover:underline",
+              lease.balance > 0 ? "text-clay-700" : "text-leaf-600",
+            )}
+          >
+            {balanceText(lease.balance)} · Statement <LuChevronRight size={13} />
+          </Link>
+          <TenantPortal propertyId={propertyId} tenant={t} />
+        </div>
+        <RecordPaymentToggle
+          leaseId={lease.id}
+          tenantName={t.name}
+          tenantPhone={t.phone}
+          suggestedAmount={lease.balance > 0 ? lease.balance : lease.monthly_rent}
+          needsApproval={paymentsNeedApproval}
+        />
         {endState?.error && <Message state={endState} />}
       </div>
     );

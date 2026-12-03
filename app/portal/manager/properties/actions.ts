@@ -11,6 +11,8 @@ export type ActionState =
       ok?: string;
       /** Set when someone was invited (no account yet), so the UI can offer a signup link to share. */
       invitedEmail?: string;
+      /** Set when a payment was confirmed, so the UI can link to and share the receipt. */
+      receiptToken?: string;
     }
   | undefined;
 
@@ -62,12 +64,15 @@ function revalidatePortal() {
 export async function updateProperty(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const id = str(formData, "property_id");
   const name = str(formData, "name");
+  const account_code = str(formData, "account_code").toUpperCase() || null;
   if (!name) return { error: "Property name is required." };
+  if (account_code && !/^[A-Z0-9]{1,6}$/.test(account_code))
+    return { error: "The account prefix can only be letters and numbers, up to 6 (like SUN)." };
 
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("properties")
-    .update({ name, city: str(formData, "city") || null, address: str(formData, "address") || null })
+    .update({ name, city: str(formData, "city") || null, address: str(formData, "address") || null, account_code })
     .eq("id", id)
     .select("id");
   if (error) return { error: friendly(error) };

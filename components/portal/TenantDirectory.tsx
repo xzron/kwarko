@@ -7,6 +7,7 @@ import { formatKenyanPhone } from "@/lib/phone";
 import { Badge, EmptyState, inputClass } from "./ui";
 
 export type TenantRow = {
+  /** Lease id: rows link to the tenant's statement. */
   key: string;
   name: string;
   email: string;
@@ -84,12 +85,15 @@ export function TenantDirectory({ rows, emptyTitle, emptyText }: { rows: TenantR
                     {initials(t.name, t.email)}
                   </span>
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 truncate font-semibold">
+                    <Link
+                      href={`/portal/leases/${t.key}`}
+                      className="flex items-center gap-1.5 truncate font-semibold hover:text-clay-600"
+                    >
                       {t.name || t.email}
                       {t.hasPortal && (
                         <LuCircleCheck size={14} className="flex-none text-leaf-600" aria-label="On tenant portal" />
                       )}
-                    </div>
+                    </Link>
                     <div className="flex flex-wrap gap-x-3 text-sm text-ink-faint">
                       {t.phone && (
                         <a href={`tel:${t.phone}`} className="inline-flex items-center gap-1 hover:text-clay-600">

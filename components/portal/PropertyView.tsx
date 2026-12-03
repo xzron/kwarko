@@ -4,7 +4,9 @@ import { LuArrowLeft, LuDoorOpen, LuMapPin } from "react-icons/lu";
 import type { Membership } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { UnitType } from "@/lib/units";
+import { leaseBalances, unitAccountNumber, type PaymentOption, type PaymentStatus } from "@/lib/billing";
 import { AddUnitsForm, PropertyDetailsForm, UnitRow, type UnitStatus } from "./PropertyForms";
+import { PaymentOptionsPanel } from "./Payments";
 import { PeoplePanel, type ActiveLease, type Member, type PendingInvite, type Person } from "./Tenancy";
 import { Card, EmptyState, StatCard } from "./ui";
 
@@ -25,6 +27,7 @@ type PropertyQuery = {
   name: string;
   city: string | null;
   address: string | null;
+  account_code: string | null;
   organizations: { name: string } | null;
   units: {
     id: string;
@@ -50,7 +53,7 @@ async function getProperty(id: string) {
   const { data, error } = await supabase
     .from("properties")
     .select(
-      "id, org_id, name, city, address, organizations(name), " +
+      "id, org_id, name, city, address, account_code, organizations(name), " +
         "units(id, label, unit_type, monthly_rent, status, " +
         "leases(id, status, start_date, monthly_rent, tenants(id, full_name, phone, email, id_number, user_id)))",
     )
@@ -58,6 +61,29 @@ async function getProperty(id: string) {
     .maybeSingle();
   if (error) throw error;
   return data as unknown as PropertyQuery | null;
+}
+
+/** Lease balances and the property's payment options. Creates any due rent invoices first. */
+async function getMoney(propertyId: string) {
+  const supabase = await createClient();
+  await supabase.rpc("generate_rent_invoices");
+  const [invoices, payments, options] = await Promise.all([
+    supabase.from("invoices").select("lease_id, amount, voided_at").eq("property_id", propertyId),
+    supabase.from("payments").select("lease_id, amount, status").eq("property_id", propertyId),
+    supabase
+      .from("payment_options")
+      .select("id, kind, number, name, account")
+      .eq("property_id", propertyId)
+      .order("created_at"),
+  ]);
+  for (const r of [invoices, payments, options]) if (r.error) throw r.error;
+  return {
+    balances: leaseBalances(
+      (invoices.data ?? []) as { lease_id: string; amount: number; voided_at: string | null }[],
+      (payments.data ?? []) as { lease_id: string; amount: number; status: PaymentStatus }[],
+    ),
+    options: (options.data ?? []) as (PaymentOption & { id: string })[],
+  };
 }
 
 /** Landlords / caretakers / managers of the property, and pending invites (staff and tenant portal). */
@@ -113,7 +139,7 @@ export async function PropertyView({ id, mode, memberships, backHref }: {
 
   const isManager = mode === "manager";
   const canAddManagers = memberships.some((m) => m.role === "admin" && m.org_id === property.org_id);
-  const people = await getPeople(property.id, isManager);
+  const [people, money] = await Promise.all([getPeople(property.id, isManager), getMoney(property.id)]);
 
   const units = property.units
     .map((u) => {
@@ -125,6 +151,7 @@ export async function PropertyView({ id, mode, memberships, backHref }: {
               id: active.id,
               start_date: active.start_date,
               monthly_rent: Number(active.monthly_rent),
+              balance: money.balances.get(active.id) ?? 0,
               tenant: {
                 id: t.id,
                 name: t.full_name,
@@ -214,6 +241,21 @@ export async function PropertyView({ id, mode, memberships, backHref }: {
               members={people.staff}
               invites={people.staffInvites}
               canAddManagers={canAddManagers}
+            />
+          </Card>
+
+          <Card className="mb-8">
+            <h2 id="payments" className="scroll-mt-24 text-lg font-semibold">
+              How tenants pay
+            </h2>
+            <p className="mb-4 mt-1 text-sm text-ink-soft">
+              The landlord&apos;s or your paybill, till or bank account. It&apos;s printed on every invoice. Cash is
+              always accepted and recorded on the tenant.
+            </p>
+            <PaymentOptionsPanel
+              propertyId={property.id}
+              options={money.options}
+              exampleAccount={units[0] ? unitAccountNumber(property.account_code, units[0].label) : null}
             />
           </Card>
 

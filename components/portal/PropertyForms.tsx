@@ -54,7 +54,7 @@ function UnitTypeSelect({ id, defaultValue, className }: { id: string; defaultVa
 /* ------------------------------------------------------------------ */
 
 export function PropertyDetailsForm({ property }: {
-  property: { id: string; name: string; city: string | null; address: string | null };
+  property: { id: string; name: string; city: string | null; address: string | null; account_code: string | null };
 }) {
   const [state, action, pending] = useActionState(updateProperty, undefined);
   return (
@@ -71,6 +71,20 @@ export function PropertyDetailsForm({ property }: {
           <input id="p-address" name="address" defaultValue={property.address ?? ""} className={inputClass} />
         </Field>
       </div>
+      <Field label="Paybill account prefix (optional)" htmlFor="p-code">
+        <input
+          id="p-code"
+          name="account_code"
+          defaultValue={property.account_code ?? ""}
+          maxLength={6}
+          placeholder="e.g. SUN"
+          className={cx(inputClass, "uppercase sm:max-w-xs")}
+        />
+      </Field>
+      <p className="-mt-2 text-xs text-ink-faint">
+        Tenants paying by paybill use their unit as the account number: with a prefix, unit A12 becomes{" "}
+        <span className="font-semibold text-ink-soft">SUN-A12</span>. Handy when one paybill serves several properties.
+      </p>
       <Message state={state} />
       <button className={`${buttonClass.primary} self-start`} disabled={pending}>
         {pending ? "Saving…" : "Save details"}
@@ -230,6 +244,7 @@ export function UnitRow({ unit, propertyId, lease, canEditUnits }: {
           unitId={unit.id}
           unitRent={unit.monthly_rent}
           lease={lease}
+          paymentsNeedApproval={!canEditUnits}
         />
       </div>
     </li>

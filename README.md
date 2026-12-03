@@ -82,17 +82,16 @@ Open http://localhost:3000 in your browser.
 Kwarko uses [Supabase](https://supabase.com) for authentication and data. The schema lives in
 `supabase/migrations/`.
 
-**Local development** (needs Docker and the [Supabase CLI](https://supabase.com/docs/guides/cli)):
+This project uses a **hosted** Supabase project (no local Docker stack). Apply each migration in
+order by pasting it into the dashboard's **SQL Editor**:
 
-```bash
-supabase start          # starts Postgres + Auth and applies migrations
-supabase status         # shows the API URL and publishable/anon key
-cp .env.example .env.local   # paste the URL and key in
-pnpm dev
-```
+1. `20261202000000_roles_and_properties.sql`
+2. `20261203000000_unit_types.sql`
+3. `20261203010000_invitations_and_tenancy.sql`
+4. `20261203020000_tenant_records.sql`
+5. `20261203030000_rent_and_payments.sql`
 
-**Hosted project:** create a project, then `supabase link --project-ref <ref>` and `supabase db push`.
-Put the project URL and publishable (anon) key in `.env.local` / your Vercel env vars, and add
+Put the project URL and publishable key in `.env` (see `.env.example`) and your Vercel env vars, and add
 `https://<your-domain>/auth/callback` to Auth → URL Configuration → Redirect URLs.
 
 #### Roles and portals
@@ -105,8 +104,22 @@ the database with row-level security.
 | admin | organisation | `/portal/manager` | everything in the org, manages members |
 | manager | org or property | `/portal/manager` | properties, units, leases it manages |
 | landlord | property | `/portal/landlord` | its properties, units and leases |
-| caretaker | property | `/portal/caretaker` | its properties and units (no lease/money data) |
-| tenant | property | `/portal/tenant` | only its own lease and unit |
+| caretaker | property | `/portal/caretaker` | its properties, units and tenants; records move-ins and payments (confirmed by a manager) |
+| tenant | property | `/portal/tenant` | only its own lease, invoices and receipts |
+
+#### Rent & payments
+
+- **Invoices:** every active lease gets a rent invoice each month (`INV-2026-0001`). They are created by a
+  daily `pg_cron` job, and also whenever a payments page opens. Managers can add other charges (arrears,
+  water…) or cancel an invoice.
+- **Payments:** cash, M-Pesa (by code), bank or other, recorded on the tenant. A manager's entry is
+  confirmed straight away and gets a receipt (`RCT-2026-0001`). A caretaker's waits for a manager to confirm
+  it. Payments clear the oldest invoices first; the `invoice_balances` view shows what is paid on each
+  invoice.
+- **Sharing:** invoices and receipts have unguessable links (`/invoice/<token>`, `/receipt/<token>`) that
+  open without an account, so they can be sent to tenants on WhatsApp.
+- **How tenants pay:** each property lists its paybill, till, phone or bank details. With a paybill, the
+  account number is the unit, optionally prefixed (`SUN-A12`).
 
 A new user with no memberships can create an organisation from `/portal` and becomes its admin.
 
