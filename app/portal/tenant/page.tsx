@@ -33,8 +33,12 @@ export default async function TenantPortal() {
 
   const { data, error } = await supabase
     .from("leases")
-    .select("id, start_date, end_date, monthly_rent, deposit, rent_due_day, status, units(label, properties(name, city))")
-    .eq("tenant_id", user.id)
+    .select(
+      "id, start_date, end_date, monthly_rent, deposit, rent_due_day, status, " +
+        "units(label, properties(name, city)), tenants!inner(user_id)",
+    )
+    // Leases of the tenant records linked to this account.
+    .eq("tenants.user_id", user.id)
     .order("start_date", { ascending: false });
   if (error) throw error;
   const leases = (data ?? []) as unknown as LeaseRow[];

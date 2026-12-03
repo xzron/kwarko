@@ -11,6 +11,7 @@ import {
 } from "@/app/portal/manager/properties/actions";
 import { UNIT_TYPES, unitTypeLabel, type UnitType } from "@/lib/units";
 import { Badge, buttonClass, cx, Field, inputClass } from "./ui";
+import { UnitTenancy, type ActiveLease } from "./Tenancy";
 
 export type UnitStatus = "vacant" | "occupied" | "maintenance";
 export type Unit = {
@@ -111,7 +112,13 @@ export function AddUnitsForm({ propertyId }: { propertyId: string }) {
 
 /* ------------------------------------------------------------------ */
 
-export function UnitRow({ unit, propertyId }: { unit: Unit; propertyId: string }) {
+export function UnitRow({ unit, propertyId, lease, canEditUnits }: {
+  unit: Unit;
+  propertyId: string;
+  lease?: ActiveLease;
+  /** Managers edit and delete units; caretakers only handle tenants. */
+  canEditUnits: boolean;
+}) {
   const [editing, setEditing] = useState(false);
   const [saveState, save, saving] = useActionState(async (prev: ActionState, fd: FormData) => {
     const result = await updateUnit(prev, fd);
@@ -142,15 +149,19 @@ export function UnitRow({ unit, propertyId }: { unit: Unit; propertyId: string }
                 className={smallInput}
               />
             </Field>
-            <Field label="Status" htmlFor={`s-${unit.id}`}>
-              <select id={`s-${unit.id}`} name="status" defaultValue={unit.status} className={smallInput}>
-                {(Object.keys(STATUS_LABEL) as UnitStatus[]).map((s) => (
-                  <option key={s} value={s}>
-                    {STATUS_LABEL[s]}
-                  </option>
-                ))}
-              </select>
-            </Field>
+            {lease ? (
+              // Occupancy follows the lease; end the lease to free the unit.
+              <input type="hidden" name="status" value="occupied" />
+            ) : (
+              <Field label="Status" htmlFor={`s-${unit.id}`}>
+                <select id={`s-${unit.id}`} name="status" defaultValue={unit.status} className={smallInput}>
+                  <option value="vacant">{STATUS_LABEL.vacant}</option>
+                  <option value="maintenance">{STATUS_LABEL.maintenance}</option>
+                  {/* Units marked occupied by hand before leases existed */}
+                  {unit.status === "occupied" && <option value="occupied">Occupied (no lease)</option>}
+                </select>
+              </Field>
+            )}
           </div>
           <Message state={saveState?.error ? saveState : undefined} />
           <div className="flex gap-2">
@@ -167,8 +178,8 @@ export function UnitRow({ unit, propertyId }: { unit: Unit; propertyId: string }
   }
 
   return (
-    <li className="flex flex-col gap-1">
-      <div className="flex items-center gap-4 rounded-2xl px-4 py-3 transition hover:bg-sand-50">
+    <li className="flex flex-col gap-2 px-4 py-3">
+      <div className="flex items-center gap-4">
         <span className="grid h-11 min-w-11 place-items-center rounded-xl bg-sand-100 px-2 text-sm font-bold">
           {unit.label}
         </span>
@@ -179,6 +190,7 @@ export function UnitRow({ unit, propertyId }: { unit: Unit; propertyId: string }
           </div>
         </div>
         <Badge tone={STATUS_TONE[unit.status]}>{STATUS_LABEL[unit.status]}</Badge>
+        {canEditUnits && (
         <div className="flex gap-1">
           <button
             onClick={() => setEditing(true)}
@@ -209,8 +221,17 @@ export function UnitRow({ unit, propertyId }: { unit: Unit; propertyId: string }
             </button>
           </form>
         </div>
+        )}
       </div>
       {deleteState?.error && <Message state={deleteState} />}
+      <div className="sm:pl-15">
+        <UnitTenancy
+          propertyId={propertyId}
+          unitId={unit.id}
+          unitRent={unit.monthly_rent}
+          lease={lease}
+        />
+      </div>
     </li>
   );
 }

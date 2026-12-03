@@ -22,7 +22,7 @@ export const PORTAL_NAV: Record<Portal, NavItem[]> = {
   manager: [
     { label: "Overview", icon: "home", href: "/portal/manager" },
     { label: "Properties", icon: "building", href: "/portal/manager/properties" },
-    { label: "Tenants", icon: "users" },
+    { label: "Tenants", icon: "users", href: "/portal/manager/tenants" },
     { label: "Rent & payments", icon: "wallet" },
     { label: "Maintenance", icon: "tool" },
     { label: "Team", icon: "team" },

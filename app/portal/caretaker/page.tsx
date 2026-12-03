@@ -20,8 +20,8 @@ export default async function CaretakerPortal() {
 
   return (
     <>
-      <PageHeader title={`Habari, ${firstName(profile)} 👋`} subtitle="The properties you look after." />
-      <PropertyList properties={(data ?? []) as PropertyRow[]} emptyTitle="No properties assigned yet" emptyText="Your property manager will assign you to the properties you look after." />
+      <PageHeader title={`Habari, ${firstName(profile)} 👋`} subtitle="The properties you look after. Open one to move tenants in or out." />
+      <PropertyList properties={(data ?? []) as PropertyRow[]} hrefBase="/portal/caretaker/properties" emptyTitle="No properties assigned yet" emptyText="Your property manager will assign you to the properties you look after." />
     </>
   );
 }
