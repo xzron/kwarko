@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { Work_Sans } from "next/font/google";
 import "./globals.css";
-import { BootstrapClient } from "@/components/BootstrapClient";
-import { AOSInit } from "@/components/AOSInit";
-import { Preloader } from "@/components/Preloader";
-import { PreloaderShell } from "@/components/PreloaderShell";
-import { CounterInit } from "@/components/CounterInit";
 
 const workSans = Work_Sans({
   subsets: ["latin"],
@@ -39,24 +34,8 @@ export default function RootLayout({
     <html lang="en" className={workSans.variable}>
       <head>
         <link rel="icon" href="/favicon.png" />
-        <link rel="stylesheet" href="/fonts/icomoon/style.css" />
-        <link rel="stylesheet" href="/fonts/flaticon/font/flaticon.css" />
-        <link rel="stylesheet" href="/css/tiny-slider.css" />
-        <link rel="stylesheet" href="/css/aos.css" />
-        <link rel="stylesheet" href="/css/kwarko.css" />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        />
       </head>
-      <body className={workSans.className}>
-        <BootstrapClient />
-        <AOSInit />
-        <PreloaderShell />
-        <Preloader />
-        {children}
-        <CounterInit />
-      </body>
+      <body className={workSans.className}>{children}</body>
     </html>
   );
 }

@@ -1,5 +1,6 @@
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteChrome } from "@/components/SiteChrome";
 
 export default function SiteLayout({
   children,
@@ -7,10 +8,10 @@ export default function SiteLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <>
+    <SiteChrome>
       <SiteNav />
       {children}
       <SiteFooter />
-    </>
+    </SiteChrome>
   );
 }

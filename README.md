@@ -9,7 +9,8 @@ Kwarko is a modern real-estate website built with Next.js and React. It showcase
 - Property listings and individual property detail pages
 - Responsive navigation and footer
 - About, services, and contact pages
-- Login and signup interfaces
+- Login and signup with Supabase Auth
+- Role-based portals for managers, landlords, caretakers and tenants
 - Home-page sliders and animated sections
 - AOS scroll animations and animated counters
 - Bootstrap and React Icons integration
@@ -75,6 +76,39 @@ pnpm dev
 ```
 
 Open http://localhost:3000 in your browser.
+
+### Supabase (auth, database and role portals)
+
+Kwarko uses [Supabase](https://supabase.com) for authentication and data. The schema lives in
+`supabase/migrations/`.
+
+**Local development** (needs Docker and the [Supabase CLI](https://supabase.com/docs/guides/cli)):
+
+```bash
+supabase start          # starts Postgres + Auth and applies migrations
+supabase status         # shows the API URL and publishable/anon key
+cp .env.example .env.local   # paste the URL and key in
+pnpm dev
+```
+
+**Hosted project:** create a project, then `supabase link --project-ref <ref>` and `supabase db push`.
+Put the project URL and publishable (anon) key in `.env.local` / your Vercel env vars, and add
+`https://<your-domain>/auth/callback` to Auth → URL Configuration → Redirect URLs.
+
+#### Roles and portals
+
+Access is granted through `memberships` (user, organisation, role, optional property) and enforced in
+the database with row-level security.
+
+| Role | Scope | Portal | Sees |
+| --- | --- | --- | --- |
+| admin | organisation | `/portal/manager` | everything in the org, manages members |
+| manager | org or property | `/portal/manager` | properties, units, leases it manages |
+| landlord | property | `/portal/landlord` | its properties, units and leases |
+| caretaker | property | `/portal/caretaker` | its properties and units (no lease/money data) |
+| tenant | property | `/portal/tenant` | only its own lease and unit |
+
+A new user with no memberships can create an organisation from `/portal` and becomes its admin.
 
 ## Available Scripts
 

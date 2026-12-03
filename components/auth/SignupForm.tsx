@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { API_BASE } from "@/lib/config";
+import { createClient } from "@/lib/supabase/client";
 
 export function SignupForm() {
-  const router = useRouter();
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -56,18 +56,25 @@ export function SignupForm() {
     setBanner(null);
     if (!validate()) return;
 
-    const url = `${API_BASE}/api/users/register/`;
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password }),
-      });
-      if (!res.ok) throw new Error("bad");
-      setBanner({ type: "ok", text: "Registration successful!" });
-      setTimeout(() => router.push("/login"), 3000);
-    } catch {
-      setBanner({ type: "err", text: "Registration failed. Please try again." });
+    const supabase = createClient();
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: {
+        data: { full_name: fullName.trim() || null, phone: phone.trim() || null },
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=/portal`,
+      },
+    });
+    if (error) {
+      setBanner({ type: "err", text: error.message || "Registration failed. Please try again." });
+      return;
+    }
+    if (data.session) {
+      // Email confirmation is off: the user is already signed in.
+      // Full page load: the portal uses its own (Tailwind) stylesheet stack.
+      window.location.assign("/portal");
+    } else {
+      setBanner({ type: "ok", text: "Almost there! Check your email to confirm your account." });
     }
   }
 
@@ -82,6 +89,33 @@ export function SignupForm() {
           </div>
           <div className="input-container">
             <h2 className="form-title">Sign Up</h2>
+            <div className="input-wrapper">
+              <label htmlFor="full-name">Full name</label>
+              <div className="input-div">
+                <input
+                  type="text"
+                  name="full-name"
+                  id="full-name"
+                  autoComplete="name"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                />
+              </div>
+            </div>
+            <div className="input-wrapper">
+              <label htmlFor="phone">Phone</label>
+              <div className="input-div">
+                <input
+                  type="tel"
+                  name="phone"
+                  id="phone"
+                  autoComplete="tel"
+                  placeholder="07XX XXX XXX"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </div>
+            </div>
             <div className="input-wrapper">
               <label htmlFor="email">
                 Email <span> * </span>

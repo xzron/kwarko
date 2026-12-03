@@ -1,0 +1,45 @@
+/*
+ * Portal theme: Tailwind v4, warm & friendly.
+ * Loaded only by app/portal/layout.tsx. Class scanning is limited to portal files so
+ * Tailwind never generates utilities that clash with the Bootstrap-based public site.
+ */
+@import "tailwindcss" source(none);
+@source "../app/portal";
+@source "../components/portal";
+
+@theme {
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces */
+  --color-sand-50: #fdfaf5;  /* page */
+  --color-sand-100: #f7f0e6; /* sidebar, subtle fills */
+  --color-sand-200: #efe4d4; /* borders, hovers */
+  --color-sand-300: #e2d2bb;
+
+  /* Text */
+  --color-ink: #2f241c;
+  --color-ink-soft: #6f5f50;
+  --color-ink-faint: #a39383;
+
+  /* Accent: terracotta */
+  --color-clay-50: #fcf1eb;
+  --color-clay-100: #f7dfd2;
+  --color-clay-500: #c4552d;
+  --color-clay-600: #a8441f;
+  --color-clay-700: #8a3818;
+
+  /* Status */
+  --color-leaf-50: #ecf3e8;
+  --color-leaf-600: #4d7c4a;
+  --color-honey-50: #fbf2de;
+  --color-honey-600: #a8741a;
+}
+
+@layer base {
+  body {
+    @apply bg-sand-50 text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-clay-500;
+  }
+}

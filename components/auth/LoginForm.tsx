@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { API_BASE } from "@/lib/config";
+import { createClient } from "@/lib/supabase/client";
 
 export function LoginForm() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -43,19 +41,16 @@ export function LoginForm() {
     setMessage(null);
     if (!validate()) return;
 
-    const loginUrl = `${API_BASE}/api/users/login/`;
-    try {
-      const res = await fetch(loginUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password }),
-      });
-      if (!res.ok) throw new Error("bad");
-      setMessage({ type: "ok", text: "Signed in successfully." });
-      setTimeout(() => router.push("/"), 1200);
-    } catch {
-      setMessage({ type: "err", text: "Login failed. Check your email and password." });
+    const supabase = createClient();
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) {
+      setMessage({ type: "err", text: error.message || "Login failed. Check your email and password." });
+      return;
     }
+    setMessage({ type: "ok", text: "Signed in successfully." });
+    const next = new URLSearchParams(window.location.search).get("next");
+    // Full page load: the portal uses its own (Tailwind) stylesheet stack.
+    window.location.assign(next && next.startsWith("/") && !next.startsWith("//") ? next : "/portal");
   }
 
   return (

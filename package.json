@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "aos": "^2.3.4",
     "bootstrap": "^5.3.8",
     "next": "16.2.6",
@@ -18,12 +20,14 @@
     "tiny-slider": "^2.9.4"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/aos": "^3.0.7",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }
 }
