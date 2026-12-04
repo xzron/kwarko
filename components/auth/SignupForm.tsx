@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { LuArrowRight, LuMail, LuPhone, LuUser } from "react-icons/lu";
 import { createClient } from "@/lib/supabase/client";
+import { AuthShell } from "@/components/auth/AuthShell";
+import { AuthField, PasswordField } from "@/components/auth/fields";
 
 export function SignupForm({ initialEmail = "" }: { initialEmail?: string }) {
   const [fullName, setFullName] = useState("");
@@ -15,16 +18,6 @@ export function SignupForm({ initialEmail = "" }: { initialEmail?: string }) {
   const [confirmError, setConfirmError] = useState("");
   const [banner, setBanner] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [loading, setLoading] = useState(false);
-
-  function togglePw(icon: HTMLElement, input: HTMLInputElement) {
-    if (input.type === "password") {
-      icon.classList.replace("fa-eye-slash", "fa-eye");
-      input.type = "text";
-    } else {
-      icon.classList.replace("fa-eye", "fa-eye-slash");
-      input.type = "password";
-    }
-  }
 
   function validate() {
     let ok = true;
@@ -39,7 +32,7 @@ export function SignupForm({ initialEmail = "" }: { initialEmail?: string }) {
       setPasswordError("Please fill in this field");
       ok = false;
     } else if (password.length < 8) {
-      setPasswordError("Password should contain more than 8 characters");
+      setPasswordError("Use at least 8 characters");
       ok = false;
     }
     if (!confirm.trim()) {
@@ -92,148 +85,94 @@ export function SignupForm({ initialEmail = "" }: { initialEmail?: string }) {
   }
 
   return (
-    <main className="main">
-      <section className="form-section">
-        <form method="POST" id="register-form" onSubmit={onSubmit}>
-          <div className="go-back">
-            <Link href="/">
-              <i className="fa-solid fa-arrow-left" /> Go Back
-            </Link>
-          </div>
-          <div className="input-container">
-            <h2 className="form-title">Sign Up</h2>
-            <div className="input-wrapper">
-              <label htmlFor="full-name">Full name</label>
-              <div className="input-div">
-                <input
-                  type="text"
-                  name="full-name"
-                  id="full-name"
-                  autoComplete="name"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                />
-              </div>
-            </div>
-            <div className="input-wrapper">
-              <label htmlFor="phone">Phone</label>
-              <div className="input-div">
-                <input
-                  type="tel"
-                  name="phone"
-                  id="phone"
-                  autoComplete="tel"
-                  placeholder="07XX XXX XXX"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
-              </div>
-            </div>
-            <div className="input-wrapper">
-              <label htmlFor="email">
-                Email <span> * </span>
-              </label>
-              <div className="input-div">
-                <input
-                  type="email"
-                  name="email"
-                  id="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onInput={() => setEmailError("")}
-                />
-              </div>
-              <p className="input-error" id="email-error">
-                {emailError}
-              </p>
-            </div>
-            <div className="input-wrapper">
-              <label htmlFor="password">
-                Password <span> * </span>
-              </label>
-              <div className="input-div">
-                <input
-                  type="password"
-                  name="password"
-                  id="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  onInput={() => setPasswordError("")}
-                />
-                <i
-                  className="fa-solid fa-eye-slash"
-                  role="button"
-                  tabIndex={0}
-                  aria-label="Toggle password visibility"
-                  onClick={(e) => {
-                    const input = document.getElementById("password") as HTMLInputElement;
-                    togglePw(e.currentTarget, input);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      const input = document.getElementById("password") as HTMLInputElement;
-                      togglePw(e.currentTarget as HTMLElement, input);
-                    }
-                  }}
-                />
-              </div>
-              <p className="input-error" id="password-error">
-                {passwordError}
-              </p>
-            </div>
-            <div className="input-wrapper">
-              <label htmlFor="confirm-password">
-                Confirm Password<span> * </span>
-              </label>
-              <div className="input-div">
-                <input
-                  type="password"
-                  name="confirm-password"
-                  id="confirm-password"
-                  value={confirm}
-                  onChange={(e) => setConfirm(e.target.value)}
-                  onInput={() => setConfirmError("")}
-                />
-                <i
-                  className="fa-solid fa-eye-slash"
-                  role="button"
-                  tabIndex={0}
-                  aria-label="Toggle confirm password visibility"
-                  onClick={(e) => {
-                    const input = document.getElementById("confirm-password") as HTMLInputElement;
-                    togglePw(e.currentTarget, input);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      const input = document.getElementById("confirm-password") as HTMLInputElement;
-                      togglePw(e.currentTarget as HTMLElement, input);
-                    }
-                  }}
-                />
-              </div>
-              <p className="input-error" id="confirm-password-error">
-                {confirmError}
-              </p>
-            </div>
-            <div className="submitBtn-container">
-              <button type="submit" disabled={loading} aria-busy={loading || undefined}>
-                {loading && <span className="kw-spinner" aria-hidden />}
-                {loading ? "Creating account…" : "Create Account"}
-              </button>
-            </div>
-            <div className="login-statement">
-              <p>
-                Already have an account ? <Link href="/login">Log in</Link>
-              </p>
-            </div>
-            {banner && <p className={banner.type === "ok" ? "success-message" : "error-message"}>{banner.text}</p>}
-          </div>
-        </form>
-      </section>
-    </main>
+    <AuthShell title="Create your account" subtitle="Find, rent and manage homes with Kwarko">
+      <form method="POST" id="register-form" className="auth-form" onSubmit={onSubmit}>
+        <div className="auth-row">
+          <AuthField
+            id="full-name"
+            name="full-name"
+            label="Full name"
+            icon={LuUser}
+            autoComplete="name"
+            placeholder="Jane Wanjiku"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+          />
+          <AuthField
+            id="phone"
+            name="phone"
+            type="tel"
+            label="Phone"
+            icon={LuPhone}
+            autoComplete="tel"
+            placeholder="07XX XXX XXX"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
+        </div>
+        <AuthField
+          id="email"
+          name="email"
+          type="email"
+          label="Email address"
+          icon={LuMail}
+          required
+          autoComplete="email"
+          placeholder="you@example.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          onInput={() => setEmailError("")}
+          error={emailError}
+        />
+        <PasswordField
+          id="password"
+          name="password"
+          label="Password"
+          required
+          autoComplete="new-password"
+          placeholder="At least 8 characters"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          onInput={() => setPasswordError("")}
+          error={passwordError}
+        />
+        <PasswordField
+          id="confirm-password"
+          name="confirm-password"
+          label="Confirm password"
+          required
+          autoComplete="new-password"
+          placeholder="Repeat your password"
+          value={confirm}
+          onChange={(e) => setConfirm(e.target.value)}
+          onInput={() => setConfirmError("")}
+          error={confirmError}
+        />
+        {banner && (
+          <p
+            className={`auth-banner ${banner.type === "ok" ? "is-ok" : "is-err"}`}
+            role={banner.type === "err" ? "alert" : "status"}
+          >
+            {banner.text}
+          </p>
+        )}
+        <button type="submit" className="auth-submit" disabled={loading} aria-busy={loading || undefined}>
+          {loading ? (
+            <>
+              <span className="kw-spinner" aria-hidden /> Creating account…
+            </>
+          ) : (
+            <>
+              Create account <LuArrowRight aria-hidden />
+            </>
+          )}
+        </button>
+        <p className="auth-switch">
+          <span>
+            Already have an account? <Link href="/login">Log in</Link>
+          </span>
+        </p>
+      </form>
+    </AuthShell>
   );
 }

@@ -14,6 +14,7 @@ import {
   LuMail,
   LuMegaphone,
   LuPhone,
+  LuSearch,
   LuShieldCheck,
   LuSmartphone,
   LuWrench,
@@ -99,13 +100,17 @@ export function HomePage() {
                 the landlord or caretaker straight away.
               </p>
               <form action="/properties" className="kw-search" role="search">
+                <LuMapPin className="kw-search-pin" aria-hidden />
                 <input
                   type="text"
                   name="q"
                   aria-label="Search by area or estate"
                   placeholder="Area or estate, e.g. Milimani"
                 />
-                <LoadingSubmit loadingText="Searching…">Search</LoadingSubmit>
+                <LoadingSubmit className="kw-search-btn">
+                  <LuSearch aria-hidden />
+                  <span className="visually-hidden">Search</span>
+                </LoadingSubmit>
               </form>
               <div className="kw-hero-tags">
                 {popularAreas.map((area) => (
