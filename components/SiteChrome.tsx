@@ -17,6 +17,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <link rel="stylesheet" href="/css/tiny-slider.css" precedence="site" />
       <link rel="stylesheet" href="/css/aos.css" precedence="site" />
       <link rel="stylesheet" href="/css/kwarko.css" precedence="site" />
+      <link rel="stylesheet" href="/css/kwarko-refresh.css" precedence="site" />
       <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"

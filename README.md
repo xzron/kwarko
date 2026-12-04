@@ -90,6 +90,7 @@ order by pasting it into the dashboard's **SQL Editor**:
 3. `20261203010000_invitations_and_tenancy.sql`
 4. `20261203020000_tenant_records.sql`
 5. `20261203030000_rent_and_payments.sql`
+6. `20261203040000_maintenance.sql`
 
 Put the project URL and publishable key in `.env` (see `.env.example`) and your Vercel env vars, and add
 `https://<your-domain>/auth/callback` to Auth → URL Configuration → Redirect URLs.
@@ -106,6 +107,14 @@ the database with row-level security.
 | landlord | property | `/portal/landlord` | its properties, units and leases |
 | caretaker | property | `/portal/caretaker` | its properties, units and tenants; records move-ins and payments (confirmed by a manager) |
 | tenant | property | `/portal/tenant` | only its own lease, invoices and receipts |
+
+#### Maintenance
+
+Tenants report repairs for their unit under **Repairs**. Caretakers and managers can log repairs for any
+unit or for a common area. Staff move a request through Reported → Being fixed → Fixed (or Cancelled),
+and tenants can cancel a request or reopen one that was marked fixed. A manager can ask the property's
+landlord to approve an estimated cost, and the landlord approves or declines it under **Maintenance
+approvals**. Every step and message is kept on the request's timeline.
 
 #### Rent & payments
 

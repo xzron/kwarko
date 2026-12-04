@@ -122,11 +122,11 @@ export function SiteNav() {
         <div className="container">
           <div className="menu-bg-wrap">
             <div className="site-navigation">
-              <Link href="/" className="logo m-0 float-start">
+              <Link href="/" className="logo m-0">
                 Kwarko
               </Link>
 
-              <ul className="js-clone-nav d-none d-lg-inline-block text-start site-menu float-end">
+              <ul className="js-clone-nav d-none d-lg-inline-block text-start site-menu">
                 <li className={pathname === "/" ? "active" : ""}>
                   <Link href="/">Home</Link>
                 </li>
@@ -168,14 +168,19 @@ export function SiteNav() {
                 <li className={pathname.startsWith("/contact") ? "active" : ""}>
                   <Link href="/contact">Contact Us</Link>
                 </li>
-                <li className={pathname.startsWith("/login") || pathname.startsWith("/signup") ? "active" : ""}>
-                  <Link href="/login"> Sign In</Link>
+                {/* Mobile menu only; desktop shows the button beside the menu */}
+                <li className={`d-lg-none${pathname.startsWith("/login") || pathname.startsWith("/signup") ? " active" : ""}`}>
+                  <Link href="/login">Sign In</Link>
                 </li>
               </ul>
 
+              <Link href="/login" className="btn kw-btn-light kw-nav-cta d-none d-lg-inline-block">
+                Sign in
+              </Link>
+
               <a
                 href="#"
-                className="burger light me-auto float-end mt-1 site-menu-toggle js-menu-toggle d-inline-block d-lg-none"
+                className="burger light site-menu-toggle js-menu-toggle d-inline-block d-lg-none"
                 data-toggle="collapse"
                 data-target="#main-navbar"
                 onClick={(e) => e.preventDefault()}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Work_Sans } from "next/font/google";
+import { Outfit, Work_Sans } from "next/font/google";
 import "./globals.css";
 
 const workSans = Work_Sans({
@@ -8,8 +8,15 @@ const workSans = Work_Sans({
   variable: "--font-work-sans",
 });
 
+// Display face for public-site headings (see public/css/kwarko-refresh.css).
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-outfit",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kwarko.example.com"),
+  metadataBase: new URL("https://kwarko.co.ke"),
   title: {
     default: "Kwarko — Kenya homes & land",
     template: "%s | Kwarko",
@@ -31,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={workSans.variable}>
+    <html lang="en" className={`${workSans.variable} ${outfit.variable}`}>
       <head>
         <link rel="icon" href="/favicon.png" />
       </head>

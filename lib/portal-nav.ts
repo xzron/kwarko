@@ -24,22 +24,22 @@ export const PORTAL_NAV: Record<Portal, NavItem[]> = {
     { label: "Properties", icon: "building", href: "/portal/manager/properties" },
     { label: "Tenants", icon: "users", href: "/portal/manager/tenants" },
     { label: "Rent & payments", icon: "wallet", href: "/portal/manager/payments" },
-    { label: "Maintenance", icon: "tool" },
+    { label: "Maintenance", icon: "tool", href: "/portal/manager/maintenance" },
     { label: "Team", icon: "team" },
   ],
   landlord: [
     { label: "Overview", icon: "home", href: "/portal/landlord" },
     { label: "Statements", icon: "file" },
-    { label: "Maintenance approvals", icon: "tool" },
+    { label: "Maintenance approvals", icon: "tool", href: "/portal/landlord/approvals" },
   ],
   caretaker: [
     { label: "Overview", icon: "home", href: "/portal/caretaker" },
-    { label: "Maintenance jobs", icon: "tool" },
+    { label: "Maintenance jobs", icon: "tool", href: "/portal/caretaker/maintenance" },
     { label: "Inspections", icon: "clipboard" },
   ],
   tenant: [
     { label: "My home", icon: "home", href: "/portal/tenant" },
     { label: "Pay rent", icon: "wallet", href: "/portal/tenant/pay" },
-    { label: "Requests", icon: "tool" },
+    { label: "Repairs", icon: "tool", href: "/portal/tenant/repairs" },
   ],
 };

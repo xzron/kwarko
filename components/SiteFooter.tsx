@@ -73,7 +73,7 @@ export function SiteFooter() {
 
         </div>
 
-        <div className="row mt-5">
+        <div className="row kw-footer-bottom">
           <div className="col-12 text-center">
             <p>
               Copyright &copy; {new Date().getFullYear()} Kwarko. All Rights Reserved.
