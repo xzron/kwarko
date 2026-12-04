@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LuChevronRight, LuInfo, LuReceipt, LuWallet } from "react-icons/lu";
+import { LuChevronRight, LuCircleAlert, LuCircleCheck, LuFileText, LuHourglass, LuInfo, LuReceipt, LuWallet } from "react-icons/lu";
 import { requirePortal } from "@/lib/auth";
 import { getManagedProperties } from "@/lib/queries";
 import { createClient } from "@/lib/supabase/server";
@@ -116,10 +116,10 @@ export default async function PaymentsPage() {
       <PageHeader title="Rent & payments" subtitle="Who owes what, and every payment with its receipt." />
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Rent billed this month" value={kes.format(billed)} tone="honey" />
-        <StatCard label="Collected this month" value={kes.format(collected)} hint="confirmed payments" tone="leaf" />
-        <StatCard label="Outstanding" value={kes.format(outstanding)} hint="owed across all tenants" tone="clay" />
-        <StatCard label="Awaiting confirmation" value={pending.length} hint="recorded by caretakers" tone="honey" />
+        <StatCard label="Rent billed this month" icon={<LuFileText size={22} />} value={kes.format(billed)} tone="honey" />
+        <StatCard label="Collected this month" icon={<LuCircleCheck size={22} />} value={kes.format(collected)} hint="confirmed payments" tone="leaf" />
+        <StatCard label="Outstanding" icon={<LuCircleAlert size={22} />} value={kes.format(outstanding)} hint="owed across all tenants" tone="clay" />
+        <StatCard label="Awaiting confirmation" icon={<LuHourglass size={22} />} value={pending.length} hint="recorded by caretakers" tone="honey" />
       </div>
 
       {missingOptions.length > 0 && (

@@ -21,11 +21,11 @@ export type NavItem = {
 export const PORTAL_NAV: Record<Portal, NavItem[]> = {
   manager: [
     { label: "Overview", icon: "home", href: "/portal/manager" },
-    { label: "Properties", icon: "building", href: "/portal/manager/properties" },
+    { label: "Properties", icon: "home", href: "/portal/manager/properties" },
     { label: "Tenants", icon: "users", href: "/portal/manager/tenants" },
     { label: "Rent & payments", icon: "wallet", href: "/portal/manager/payments" },
     { label: "Maintenance", icon: "tool", href: "/portal/manager/maintenance" },
-    { label: "Team", icon: "team" },
+    { label: "Team", icon: "users" },
   ],
   landlord: [
     { label: "Overview", icon: "home", href: "/portal/landlord" },

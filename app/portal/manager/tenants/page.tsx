@@ -1,3 +1,4 @@
+import { LuSmartphone, LuUsers, LuWallet } from "react-icons/lu";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requirePortal } from "@/lib/auth";
@@ -70,14 +71,14 @@ export default async function TenantsPage({ searchParams }: Props) {
       <PageHeader title="Tenants" subtitle="Everyone renting in your properties." />
 
       <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        <StatCard label="Current tenants" value={current.length} tone="leaf" />
+        <StatCard label="Current tenants" icon={<LuUsers size={22} />} value={current.length} tone="leaf" />
         <StatCard
-          label="Using the tenant portal"
+          label="Using the tenant portal" icon={<LuSmartphone size={22} />}
           value={onPortal}
           hint={`of ${current.length} current tenants`}
           tone="honey"
         />
-        <StatCard label="Monthly rent" value={kes.format(monthlyRent)} hint="from current leases" tone="clay" />
+        <StatCard label="Monthly rent" icon={<LuWallet size={22} />} value={kes.format(monthlyRent)} hint="from current leases" tone="clay" />
       </div>
 
       <div className="mb-4 inline-flex gap-1 rounded-2xl bg-sand-100 p-1">

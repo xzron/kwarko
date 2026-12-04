@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { LuBan, LuCheck, LuCopy, LuExternalLink, LuPlus, LuPrinter, LuReceipt, LuTrash2, LuX } from "react-icons/lu";
+import { LuBan, LuCheck, LuCopy, LuExternalLink, LuLandmark, LuPlus, LuPrinter, LuReceipt, LuTrash2, LuWallet, LuX } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa6";
 import {
   addCharge,
@@ -331,6 +331,26 @@ export function AddChargeForm({ leaseId }: { leaseId: string }) {
 
 /* ------------------------------------------------------------------ how tenants pay */
 
+/** Icon button that copies a value (e.g. a till number) to the clipboard. */
+export function CopyButton({ value, label = "Copy" }: { value: string; label?: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-label={copied ? "Copied" : label}
+      title={copied ? "Copied" : label}
+      onClick={async () => {
+        await navigator.clipboard.writeText(value);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }}
+      className="grid size-9 flex-none place-items-center rounded-xl text-ink-soft transition hover:bg-white hover:text-clay-600"
+    >
+      {copied ? <LuCheck size={18} className="text-leaf-600" /> : <LuCopy size={18} />}
+    </button>
+  );
+}
+
 /** "Paybill 123456 · Account SUN-A12" style lines for one payment option. */
 export function PaymentOptionLines({ option, accountNumber }: { option: PaymentOption; accountNumber?: string }) {
   const rows: [string, string][] = [];
@@ -409,7 +429,10 @@ export function PaymentOptionsPanel({ propertyId, options, exampleAccount }: {
       {options.length > 0 ? (
         <ul className="flex flex-col gap-2">
           {options.map((o) => (
-            <li key={o.id} className="flex items-center gap-3 rounded-2xl bg-sand-100 px-4 py-3">
+            <li key={o.id} className="flex items-center gap-4 rounded-2xl border border-sand-200/70 bg-sand-100/70 px-4 py-3">
+              <span className="grid size-11 flex-none place-items-center rounded-xl bg-clay-500 text-white shadow-sm">
+                {o.kind === "bank" ? <LuLandmark size={20} /> : <LuWallet size={20} />}
+              </span>
               <div className="min-w-0 flex-1">
                 <PaymentOptionLines option={o} accountNumber={exampleAccount ?? undefined} />
               </div>

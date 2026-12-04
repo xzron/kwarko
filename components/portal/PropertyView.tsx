@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LuArrowLeft, LuDoorOpen, LuMapPin } from "react-icons/lu";
+import { LuArrowLeft, LuDoorOpen, LuMapPin, LuPercent, LuReceipt, LuWallet } from "react-icons/lu";
 import type { Membership } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { UnitType } from "@/lib/units";
@@ -191,15 +191,15 @@ export async function PropertyView({ id, mode, memberships, backHref }: {
       </div>
 
       <div className={`mb-8 grid gap-4 sm:grid-cols-2 ${isManager ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-        <StatCard label="Units" value={units.length} hint={`${vacant} vacant`} tone="honey" />
+        <StatCard label="Units" icon={<LuDoorOpen size={22} />} value={units.length} hint={`${vacant} vacant`} tone="honey" />
         <StatCard
-          label="Occupancy"
+          label="Occupancy" icon={<LuPercent size={22} />}
           value={units.length ? `${Math.round((occupied.length / units.length) * 100)}%` : "—"}
           hint={`${occupied.length} of ${units.length} occupied`}
           tone="leaf"
         />
-        <StatCard label="Rent from occupied" value={kes.format(collectable)} hint="per month" tone="leaf" />
-        {isManager && <StatCard label="Full rent roll" value={kes.format(rentRoll)} hint="if every unit is let" tone="clay" />}
+        <StatCard label="Rent from occupied" icon={<LuWallet size={22} />} value={kes.format(collectable)} hint="per month" tone="leaf" />
+        {isManager && <StatCard label="Full rent roll" icon={<LuReceipt size={22} />} value={kes.format(rentRoll)} hint="if every unit is let" tone="clay" />}
       </div>
 
       {isManager && (

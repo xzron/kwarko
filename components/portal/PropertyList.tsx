@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LuBuilding2, LuChevronRight, LuMapPin } from "react-icons/lu";
-import { Card, EmptyState } from "./ui";
+import { cx, EmptyState } from "./ui";
 
 export type PropertyRow = {
   id: string;
@@ -27,7 +27,7 @@ export function PropertyList({ properties, emptyTitle, emptyText, hrefBase }: {
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid gap-5 md:grid-cols-2">
       {properties.map((p) => {
         const count = (s: PropertyRow["units"][number]["status"]) => p.units.filter((u) => u.status === s).length;
         const total = p.units.length;
@@ -36,46 +36,58 @@ export function PropertyList({ properties, emptyTitle, emptyText, hrefBase }: {
         const location = [p.address, p.city].filter(Boolean).join(", ");
 
         const card = (
-          <Card className={`flex h-full flex-col gap-5 ${hrefBase ? "transition group-hover:border-clay-100 group-hover:shadow-md" : ""}`}>
-            <div className="flex items-start gap-3">
-              <span className="grid size-11 flex-none place-items-center rounded-2xl bg-clay-50 text-clay-500">
-                <LuBuilding2 size={20} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="truncate font-semibold">{p.name}</h3>
-                <p className="flex items-center gap-1 truncate text-sm text-ink-faint">
-                  <LuMapPin size={13} className="flex-none" />
+          <div
+            className={cx(
+              "flex h-full flex-col gap-5 rounded-3xl border border-sand-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(47,36,28,0.04)]",
+              hrefBase && "transition group-hover:-translate-y-0.5 group-hover:border-clay-100 group-hover:shadow-lg",
+            )}
+          >
+            <div className="flex items-start gap-4">
+              <BuildingTile id={p.id} />
+              <div className="min-w-0 flex-1 pt-2">
+                <h3 className="truncate text-lg font-semibold tracking-tight">{p.name}</h3>
+                <p className="mt-2 flex items-center gap-1.5 truncate text-[15px] text-ink-soft">
+                  <LuMapPin size={14} className="flex-none text-ink-faint" />
                   {location || "No address yet"}
                 </p>
               </div>
               {hrefBase && (
-                <LuChevronRight className="mt-1 flex-none text-ink-faint transition group-hover:translate-x-0.5 group-hover:text-clay-500" />
+                <span className="mt-1 grid size-8 flex-none place-items-center rounded-full bg-sand-50 text-ink-soft transition group-hover:bg-clay-500 group-hover:text-white">
+                  <LuChevronRight size={16} />
+                </span>
               )}
             </div>
 
             <div>
-              <div className="mb-1.5 flex justify-between text-sm">
-                <span className="text-ink-soft">Occupancy</span>
-                <span className="font-semibold">{total ? `${pct}%` : "—"}</span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-sand-100">
-                <div className="h-full rounded-full bg-leaf-600" style={{ width: `${pct}%` }} />
+              <div className="mb-2 text-sm font-semibold">Occupancy</div>
+              <div className="flex items-center gap-3">
+                <div
+                  className="h-2 flex-1 overflow-hidden rounded-full bg-sand-100"
+                  role="progressbar"
+                  aria-valuenow={pct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`${p.name} occupancy`}
+                >
+                  <div className="h-full rounded-full bg-leaf-600" style={{ width: `${pct}%` }} />
+                </div>
+                <span className="w-10 text-right text-sm font-semibold tabular-nums">{total ? `${pct}%` : "—"}</span>
               </div>
             </div>
 
-            <dl className="grid grid-cols-3 gap-2 text-center">
+            <dl className="grid grid-cols-3 divide-x divide-sand-200 text-center">
               {[
                 ["Units", total],
                 ["Vacant", count("vacant")],
                 ["Repairs", count("maintenance")],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-2xl bg-sand-50 py-2">
-                  <dt className="text-xs text-ink-faint">{label}</dt>
-                  <dd className="font-semibold">{value}</dd>
+                <div key={label} className="py-1">
+                  <dt className="text-sm text-ink-soft">{label}</dt>
+                  <dd className="mt-0.5 text-lg font-semibold tabular-nums">{value}</dd>
                 </div>
               ))}
             </dl>
-          </Card>
+          </div>
         );
 
         return hrefBase ? (
@@ -87,5 +99,26 @@ export function PropertyList({ properties, emptyTitle, emptyText, hrefBase }: {
         );
       })}
     </div>
+  );
+}
+
+// Properties have no photos yet, so each one gets a stock building picked from its id.
+const STOCK_PHOTOS = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `/images/img_${n}.jpg`);
+
+function stockPhoto(id: string) {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return STOCK_PHOTOS[h % STOCK_PHOTOS.length];
+}
+
+function BuildingTile({ id }: { id: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={stockPhoto(id)}
+      alt=""
+      loading="lazy"
+      className="h-20 w-[106px] flex-none rounded-xl bg-sand-100 object-cover shadow-[0_1px_2px_rgba(47,36,28,0.08)]"
+    />
   );
 }

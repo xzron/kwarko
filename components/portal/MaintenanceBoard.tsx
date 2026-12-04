@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LuChevronRight, LuWrench } from "react-icons/lu";
+import { LuChevronRight, LuCircleCheck, LuHourglass, LuTriangleAlert, LuWrench } from "react-icons/lu";
 import { createClient } from "@/lib/supabase/server";
 import {
   APPROVAL,
@@ -165,10 +165,10 @@ export function MaintenanceBoard({ rows, view, basePath, places }: {
   return (
     <>
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Open" value={open.length} hint={`${open.filter((r) => r.status === "in_progress").length} being fixed`} tone="honey" />
-        <StatCard label="Urgent" value={urgent} tone="clay" />
-        <StatCard label="Awaiting landlord" value={awaiting} tone="honey" />
-        <StatCard label="Fixed this month" value={fixedThisMonth} tone="leaf" />
+        <StatCard label="Open" icon={<LuWrench size={22} />} value={open.length} hint={`${open.filter((r) => r.status === "in_progress").length} being fixed`} tone="honey" />
+        <StatCard label="Urgent" icon={<LuTriangleAlert size={22} />} value={urgent} tone="clay" />
+        <StatCard label="Awaiting landlord" icon={<LuHourglass size={22} />} value={awaiting} tone="honey" />
+        <StatCard label="Fixed this month" icon={<LuCircleCheck size={22} />} value={fixedThisMonth} tone="leaf" />
       </div>
 
       {places && (
