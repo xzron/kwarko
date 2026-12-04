@@ -39,9 +39,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${workSans.variable} ${outfit.variable}`}>
-      <head>
-        <link rel="icon" href="/favicon.png" />
-      </head>
       <body className={workSans.className}>{children}</body>
     </html>
   );
