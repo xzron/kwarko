@@ -40,9 +40,8 @@ export default function ContactPage() {
                   <i className="icon-room" />
                   <h4 className="mb-2">Location:</h4>
                   <p>
-                    International House, Mama Ngina Street
-                    <br />
-                    Nairobi, Kenya
+                   
+                    Nakuru, Kenya
                   </p>
                 </div>
                 <div className="open-hours mt-4">
@@ -58,14 +57,14 @@ export default function ContactPage() {
                   <i className="icon-envelope" />
                   <h4 className="mb-2">Email:</h4>
                   <p>
-                    <a href="mailto:kwarkohomes@gmail.com">kwarkohomes@gmail.com</a>
+                    <a href="mailto:support@kwarko.co.ke">support@kwarko.co.ke</a>
                   </p>
                 </div>
                 <div className="phone mt-4">
                   <i className="icon-phone" />
                   <h4 className="mb-2">Call:</h4>
                   <p>
-                    <a href="tel:+254720390238">+254 720 390 238</a>
+                    <a href="tel:+254723817457">+254 723 817 457</a>
                   </p>
                 </div>
               </div>

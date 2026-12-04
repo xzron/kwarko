@@ -12,6 +12,7 @@ import {
   type MaintenanceStatus,
 } from "@/lib/maintenance";
 import { buttonClass, cx, Field, inputClass } from "./ui";
+import { SubmitButton } from "./SubmitButton";
 
 function Message({ state }: { state: ActionState }) {
   if (state?.error) return <p className="rounded-2xl bg-clay-50 px-4 py-2 text-sm text-clay-700">{state.error}</p>;
@@ -26,7 +27,7 @@ export type PlaceOption = { value: string; label: string; group: string };
 /** Report a problem. `places` are units (value = unit id) and common areas (value = "property:<id>"). */
 export function NewRequestForm({ places, forTenant }: { places: PlaceOption[]; forTenant?: boolean }) {
   const [open, setOpen] = useState(false);
-  const [state, action, pending] = useActionState(createRequest, undefined);
+  const [state, action] = useActionState(createRequest, undefined);
   const [category, setCategory] = useState<MaintenanceCategory | "">("");
 
   if (!open) {
@@ -145,9 +146,9 @@ export function NewRequestForm({ places, forTenant }: { places: PlaceOption[]; f
       </fieldset>
 
       <Message state={state} />
-      <button className={cx(buttonClass.primary, "self-start")} disabled={pending}>
-        <LuSend size={16} /> {pending ? "Sending…" : forTenant ? "Send to caretaker" : "Save"}
-      </button>
+      <SubmitButton className={cx(buttonClass.primary, "self-start")} icon={<LuSend size={16} />} pendingLabel="Sending…">
+        {forTenant ? "Send to caretaker" : "Save"}
+      </SubmitButton>
     </form>
   );
 }
@@ -180,7 +181,7 @@ export function StatusActions({ requestId, status, actor }: {
   status: MaintenanceStatus;
   actor: MaintenanceActor;
 }) {
-  const [state, action, pending] = useActionState(setStatus, undefined);
+  const [state, action] = useActionState(setStatus, undefined);
   const steps = actor === "tenant" ? (TENANT_STEPS[status] ?? []) : actor === "landlord" ? [] : NEXT_STEPS[status];
   if (steps.length === 0) return null;
 
@@ -192,15 +193,15 @@ export function StatusActions({ requestId, status, actor }: {
       )}
       <div className="flex flex-wrap gap-2">
         {steps.map((s) => (
-          <button
+          <SubmitButton
             key={s.to}
             name="status"
             value={s.to}
-            disabled={pending}
+            icon={s.icon}
             className={s.primary ? buttonClass.primary : cx(buttonClass.ghost, "bg-sand-100")}
           >
-            {s.icon} {s.label}
-          </button>
+            {s.label}
+          </SubmitButton>
         ))}
       </div>
       {state?.error && <Message state={state} />}
@@ -212,7 +213,7 @@ export function StatusActions({ requestId, status, actor }: {
 
 export function AskApprovalForm({ requestId, again }: { requestId: string; again?: boolean }) {
   const [open, setOpen] = useState(false);
-  const [state, action, pending] = useActionState(askApproval, undefined);
+  const [state, action] = useActionState(askApproval, undefined);
 
   if (state?.ok) return <Message state={state} />;
   if (!open) {
@@ -235,9 +236,9 @@ export function AskApprovalForm({ requestId, again }: { requestId: string; again
       </div>
       <Message state={state} />
       <div className="flex gap-2">
-        <button className={buttonClass.primary} disabled={pending}>
-          {pending ? "Sending…" : "Send for approval"}
-        </button>
+        <SubmitButton className={buttonClass.primary} pendingLabel="Sending…">
+          Send for approval
+        </SubmitButton>
         <button type="button" onClick={() => setOpen(false)} className={buttonClass.ghost}>
           Cancel
         </button>
@@ -247,19 +248,19 @@ export function AskApprovalForm({ requestId, again }: { requestId: string; again
 }
 
 export function ApprovalDecision({ requestId }: { requestId: string }) {
-  const [state, action, pending] = useActionState(decideApproval, undefined);
+  const [state, action] = useActionState(decideApproval, undefined);
   if (state?.ok) return <Message state={state} />;
   return (
     <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="request_id" value={requestId} />
       <input name="note" placeholder="Note for the manager (optional)" className={cx(inputClass, "bg-white")} />
       <div className="flex gap-2">
-        <button name="decision" value="approve" disabled={pending} className={cx(buttonClass.primary, "bg-leaf-600 hover:bg-leaf-600/90")}>
-          <LuCheck size={16} /> Approve
-        </button>
-        <button name="decision" value="decline" disabled={pending} className={cx(buttonClass.ghost, "bg-white")}>
-          <LuX size={16} /> Decline
-        </button>
+        <SubmitButton name="decision" value="approve" icon={<LuCheck size={16} />} className={cx(buttonClass.primary, "bg-leaf-600 hover:bg-leaf-600/90")}>
+          Approve
+        </SubmitButton>
+        <SubmitButton name="decision" value="decline" icon={<LuX size={16} />} className={cx(buttonClass.ghost, "bg-white")}>
+          Decline
+        </SubmitButton>
       </div>
       {state?.error && <Message state={state} />}
     </form>
@@ -270,7 +271,7 @@ export function ApprovalDecision({ requestId }: { requestId: string }) {
 
 export function CommentForm({ requestId }: { requestId: string }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [state, action, pending] = useActionState(async (prev: ActionState, fd: FormData) => {
+  const [state, action] = useActionState(async (prev: ActionState, fd: FormData) => {
     const result = await comment(prev, fd);
     if (result?.ok) formRef.current?.reset();
     return result;
@@ -281,9 +282,7 @@ export function CommentForm({ requestId }: { requestId: string }) {
       <input type="hidden" name="request_id" value={requestId} />
       <div className="flex gap-2">
         <input name="body" required placeholder="Write a message…" aria-label="Message" className={inputClass} />
-        <button className={cx(buttonClass.primary, "px-4")} disabled={pending} aria-label="Send">
-          <LuSend size={16} />
-        </button>
+        <SubmitButton className={cx(buttonClass.primary, "px-4")} aria-label="Send" icon={<LuSend size={16} />} />
       </div>
       {state?.error && <Message state={state} />}
     </form>

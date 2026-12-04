@@ -14,6 +14,7 @@ export function SignupForm({ initialEmail = "" }: { initialEmail?: string }) {
   const [passwordError, setPasswordError] = useState("");
   const [confirmError, setConfirmError] = useState("");
   const [banner, setBanner] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [loading, setLoading] = useState(false);
 
   function togglePw(icon: HTMLElement, input: HTMLInputElement) {
     if (input.type === "password") {
@@ -54,27 +55,39 @@ export function SignupForm({ initialEmail = "" }: { initialEmail?: string }) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setBanner(null);
-    if (!validate()) return;
+    if (!validate() || loading) return;
 
-    const supabase = createClient();
-    const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        data: { full_name: fullName.trim() || null, phone: phone.trim() || null },
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/portal`,
-      },
-    });
+    setLoading(true);
+    let result;
+    try {
+      const supabase = createClient();
+      result = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: { full_name: fullName.trim() || null, phone: phone.trim() || null },
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=/portal`,
+        },
+      });
+    } catch {
+      setBanner({ type: "err", text: "We couldn't reach the server. Check your connection and try again." });
+      setLoading(false);
+      return;
+    }
+    const { data, error } = result;
     if (error) {
       setBanner({ type: "err", text: error.message || "Registration failed. Please try again." });
+      setLoading(false);
       return;
     }
     if (data.session) {
+      // Keep the spinner going until the portal has loaded.
       // Email confirmation is off: the user is already signed in.
       // Full page load: the portal uses its own (Tailwind) stylesheet stack.
       window.location.assign("/portal");
     } else {
       setBanner({ type: "ok", text: "Almost there! Check your email to confirm your account." });
+      setLoading(false);
     }
   }
 
@@ -207,7 +220,10 @@ export function SignupForm({ initialEmail = "" }: { initialEmail?: string }) {
               </p>
             </div>
             <div className="submitBtn-container">
-              <input type="submit" value="Create Account" />
+              <button type="submit" disabled={loading} aria-busy={loading || undefined}>
+                {loading && <span className="kw-spinner" aria-hidden />}
+                {loading ? "Creating account…" : "Create Account"}
+              </button>
             </div>
             <div className="login-statement">
               <p>

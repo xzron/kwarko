@@ -15,15 +15,15 @@ export function SiteFooter() {
               <ul className="list-unstyled links">
                 <li className="d-flex align-items-start gap-2">
                   <MdLocationOn className="flex-shrink-0 mt-1" />
-                  <address className="mb-0">2nd Floor, International House, Mama Ngina Street, Nairobi</address>
+                  <address className="mb-0">Nakuru, Kenya</address>
                 </li>
                 <li className="d-flex align-items-center gap-2">
                   <MdPhone className="flex-shrink-0" />
-                  <a href="tel:+254706000890" className="text-decoration-none">+254 706 000 890</a>
+                  <a href="tel:+254723817457" className="text-decoration-none">+254 723 817 457</a>
                 </li>
                 <li className="d-flex align-items-center gap-2">
                   <MdEmail className="flex-shrink-0" />
-                  <a href="mailto:info@kwarko.com" className="text-decoration-none">info@kwarko.com</a>
+                  <a href="mailto:support@kwarko.co.ke" className="text-decoration-none">support@kwarko.co.ke</a>
                 </li>
               </ul>
             </div>

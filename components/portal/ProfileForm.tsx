@@ -3,9 +3,10 @@
 import { useActionState } from "react";
 import { updateProfile } from "@/app/portal/actions";
 import { buttonClass, Field, inputClass } from "./ui";
+import { SubmitButton } from "./SubmitButton";
 
 export function ProfileForm({ profile }: { profile: { fullName: string; phone: string | null; email: string } }) {
-  const [state, action, pending] = useActionState(updateProfile, undefined);
+  const [state, action] = useActionState(updateProfile, undefined);
   return (
     <form action={action} className="flex max-w-xl flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -29,9 +30,9 @@ export function ProfileForm({ profile }: { profile: { fullName: string; phone: s
       </Field>
       {state?.error && <p className="rounded-2xl bg-clay-50 px-4 py-2 text-sm text-clay-700">{state.error}</p>}
       {state?.saved && <p className="rounded-2xl bg-leaf-50 px-4 py-2 text-sm text-leaf-600">Saved.</p>}
-      <button className={`${buttonClass.primary} self-start`} disabled={pending}>
-        {pending ? "Saving…" : "Save changes"}
-      </button>
+      <SubmitButton className={`${buttonClass.primary} self-start`} pendingLabel="Saving…">
+        Save changes
+      </SubmitButton>
     </form>
   );
 }

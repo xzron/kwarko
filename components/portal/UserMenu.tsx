@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { LuChevronDown, LuLogOut, LuSettings } from "react-icons/lu";
 import { signOut } from "@/app/portal/actions";
-import { cx } from "./ui";
+import { cx, Spinner } from "./ui";
 
 /** Avatar button in the portal header with a dropdown: account info, settings, sign out. */
 export function UserMenu({ user }: { user: { name: string; email: string } }) {
@@ -85,7 +85,7 @@ export function UserMenu({ user }: { user: { name: string; email: string } }) {
             disabled={signingOut}
             className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-clay-50 hover:text-clay-600 disabled:opacity-50"
           >
-            <LuLogOut size={17} />
+            {signingOut ? <Spinner size={17} /> : <LuLogOut size={17} />}
             {signingOut ? "Signing out…" : "Sign out"}
           </button>
         </div>

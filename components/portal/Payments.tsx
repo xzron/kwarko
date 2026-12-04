@@ -23,6 +23,7 @@ import {
 } from "@/lib/billing";
 import { formatKenyanPhone } from "@/lib/phone";
 import { buttonClass, cx, Field, inputClass } from "./ui";
+import { SubmitButton } from "./SubmitButton";
 
 const small = inputClass.replace("px-4 py-2.5", "px-3 py-2");
 
@@ -103,7 +104,7 @@ export function RecordPaymentForm({ leaseId, tenantName, tenantPhone, suggestedA
   /** Caretakers: payments wait for a manager to confirm. */
   needsApproval?: boolean;
 }) {
-  const [state, action, pending] = useActionState(recordPayment, undefined);
+  const [state, action] = useActionState(recordPayment, undefined);
   const [method, setMethod] = useState<PaymentMethod>("mpesa");
 
   if (state?.ok) {
@@ -190,10 +191,9 @@ export function RecordPaymentForm({ leaseId, tenantName, tenantPhone, suggestedA
       )}
       <Message state={state} />
       <div className="flex gap-2">
-        <button className={buttonClass.primary} disabled={pending}>
-          <LuReceipt size={16} />
-          {pending ? "Saving…" : "Record payment"}
-        </button>
+        <SubmitButton className={buttonClass.primary} icon={<LuReceipt size={16} />} pendingLabel="Saving…">
+          Record payment
+        </SubmitButton>
         {onClose && (
           <button type="button" onClick={onClose} className={buttonClass.ghost}>
             <LuX size={16} /> Cancel
@@ -223,31 +223,32 @@ export function RecordPaymentToggle(props: Omit<React.ComponentProps<typeof Reco
 /* ------------------------------------------------------------------ manager actions */
 
 export function ReviewPaymentButtons({ paymentId }: { paymentId: string }) {
-  const [state, action, pending] = useActionState(reviewPayment, undefined);
+  const [state, action] = useActionState(reviewPayment, undefined);
   if (state?.ok) return <span className="text-xs font-semibold text-leaf-600">{state.ok}</span>;
   return (
     <div className="flex flex-col items-end gap-1">
       <form action={action} className="flex gap-1.5">
         <input type="hidden" name="payment_id" value={paymentId} />
-        <button
+        <SubmitButton
           name="decision"
           value="confirm"
-          disabled={pending}
+          icon={<LuCheck size={14} />}
+          spinnerSize={14}
           className={cx(buttonClass.primary, "bg-leaf-600 px-3 py-1.5 text-xs hover:bg-leaf-600/90")}
         >
-          <LuCheck size={14} /> Confirm
-        </button>
-        <button
+          Confirm
+        </SubmitButton>
+        <SubmitButton
           name="decision"
           value="reject"
-          disabled={pending}
+          spinnerSize={14}
           onClick={(e) => {
             if (!confirm("Reject this payment? It won't count towards the tenant's balance.")) e.preventDefault();
           }}
           className={cx(buttonClass.ghost, "px-3 py-1.5 text-xs")}
         >
           Reject
-        </button>
+        </SubmitButton>
       </form>
       {state?.error && <Message state={state} />}
     </div>
@@ -255,7 +256,7 @@ export function ReviewPaymentButtons({ paymentId }: { paymentId: string }) {
 }
 
 export function VoidInvoiceButton({ invoiceId, number }: { invoiceId: string; number: string }) {
-  const [state, action, pending] = useActionState(voidInvoice, undefined);
+  const [state, action] = useActionState(voidInvoice, undefined);
   return (
     <form
       action={action}
@@ -264,14 +265,13 @@ export function VoidInvoiceButton({ invoiceId, number }: { invoiceId: string; nu
       }}
     >
       <input type="hidden" name="invoice_id" value={invoiceId} />
-      <button
-        disabled={pending}
+      <SubmitButton
         title="Cancel invoice"
         aria-label={`Cancel invoice ${number}`}
+        icon={<LuBan size={15} />}
+        spinnerSize={15}
         className="grid size-8 place-items-center rounded-xl text-ink-faint hover:bg-clay-50 hover:text-clay-600 disabled:opacity-50"
-      >
-        <LuBan size={15} />
-      </button>
+      />
       {state?.error && <span className="text-xs text-clay-700">{state.error}</span>}
     </form>
   );
@@ -279,7 +279,7 @@ export function VoidInvoiceButton({ invoiceId, number }: { invoiceId: string; nu
 
 export function AddChargeForm({ leaseId }: { leaseId: string }) {
   const [open, setOpen] = useState(false);
-  const [state, action, pending] = useActionState(async (prev: ActionState, fd: FormData) => {
+  const [state, action] = useActionState(async (prev: ActionState, fd: FormData) => {
     const result = await addCharge(prev, fd);
     if (result?.ok) setOpen(false);
     return result;
@@ -318,9 +318,9 @@ export function AddChargeForm({ leaseId }: { leaseId: string }) {
       </div>
       <Message state={state} />
       <div className="flex gap-2">
-        <button className={buttonClass.primary} disabled={pending}>
-          {pending ? "Adding…" : "Add charge"}
-        </button>
+        <SubmitButton className={buttonClass.primary} pendingLabel="Adding…">
+          Add charge
+        </SubmitButton>
         <button type="button" onClick={() => setOpen(false)} className={buttonClass.ghost}>
           Cancel
         </button>
@@ -369,18 +369,16 @@ export function PaymentOptionLines({ option, accountNumber }: { option: PaymentO
 }
 
 function DeleteOption({ id }: { id: string }) {
-  const [, action, pending] = useActionState(deletePaymentOption, undefined);
+  const [, action] = useActionState(deletePaymentOption, undefined);
   return (
     <form action={action}>
       <input type="hidden" name="option_id" value={id} />
-      <button
-        disabled={pending}
+      <SubmitButton
         aria-label="Remove"
         title="Remove"
+        icon={<LuTrash2 size={16} />}
         className="grid size-9 place-items-center rounded-xl text-ink-soft hover:bg-clay-50 hover:text-clay-600 disabled:opacity-50"
-      >
-        <LuTrash2 size={16} />
-      </button>
+      />
     </form>
   );
 }
@@ -402,7 +400,7 @@ export function PaymentOptionsPanel({ propertyId, options, exampleAccount }: {
   exampleAccount: string | null;
 }) {
   const [kind, setKind] = useState<PaymentOptionKind>("mpesa_paybill");
-  const [state, action, pending] = useActionState(addPaymentOption, undefined);
+  const [state, action] = useActionState(addPaymentOption, undefined);
   const help = OPTION_HELP[kind];
   const kindInfo = PAYMENT_OPTION_KINDS.find((k) => k.value === kind)!;
 
@@ -474,10 +472,9 @@ export function PaymentOptionsPanel({ propertyId, options, exampleAccount }: {
           </p>
         )}
         <Message state={state} />
-        <button className={cx(buttonClass.primary, "self-start")} disabled={pending}>
-          <LuPlus size={16} />
-          {pending ? "Saving…" : "Add payment option"}
-        </button>
+        <SubmitButton className={cx(buttonClass.primary, "self-start")} icon={<LuPlus size={16} />} pendingLabel="Saving…">
+          Add payment option
+        </SubmitButton>
       </form>
     </div>
   );

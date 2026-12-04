@@ -1,160 +1,156 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { IconType } from "react-icons";
+import { LuArrowRight, LuBuilding2, LuLockKeyhole, LuPhone, LuWallet } from "react-icons/lu";
 
 export const metadata: Metadata = {
   title: "About Us | Kwarko",
-  description: "Kwarko is a Kenya-focused property team helping buyers, sellers, and renters across the country.",
+  description:
+    "Kwarko is a Nakuru-built property management app that connects owners, caretakers and tenants — rent paid straight to your Paybill, repairs tracked, everyone on the same page.",
 };
+
+const pillars: { icon: IconType; title: string; body: string }[] = [
+  {
+    icon: LuWallet,
+    title: "Your Money Stays Yours",
+    body: "Tenants pay straight into the owner's own Paybill or till. Kwarko never holds rent — we only match each payment to the right unit.",
+  },
+  {
+    icon: LuLockKeyhole,
+    title: "Private by Design",
+    body: "Each role sees only what it needs. Tenant details are never shown to neighbours, and we handle data in line with Kenya's Data Protection Act.",
+  },
+  {
+    icon: LuBuilding2,
+    title: "Built for Real Buildings",
+    body: "Water readings, part payments, vacate notices and caretakers who prefer simple screens — we design for how rentals actually run here.",
+  },
+];
+
+const facts = [
+  { value: "3", label: "Roles in One App" },
+  { value: "KES 0", label: "Rent Held by Kwarko" },
+  { value: "M-Pesa", label: "Payments Matched Automatically" },
+  { value: "SMS", label: "Reminders for Every Tenant" },
+];
 
 export default function AboutPage() {
   return (
     <>
-      {/* Hero Section */}
-      <div className="hero page-inner overlay" style={{ backgroundImage: "url('/images/hero_bg_3.jpg')" }}>
-        <div className="container">
-          <div className="row justify-content-center align-items-center">
-            <div className="col-lg-9 text-center mt-5">
-              <h1 className="heading" data-aos="fade-up">
-                About Us
-              </h1>
-              <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="200">
-                <ol className="breadcrumb text-center justify-content-center">
-                  <li className="breadcrumb-item">
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li className="breadcrumb-item active text-white-50" aria-current="page">
-                    About
-                  </li>
-                </ol>
-              </nav>
-            </div>
-          </div>
+      {/* Page hero: centred title + breadcrumb, at the new page-hero height */}
+      <section className="kw-page-hero kw-page-hero-center" style={{ backgroundImage: "url('/images/hero_bg_3.jpg')" }}>
+        <div className="container text-center">
+          <h1 data-aos="fade-up">About Kwarko</h1>
+          <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="150">
+            <ol className="kw-breadcrumb">
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li aria-current="page">About</li>
+            </ol>
+          </nav>
         </div>
-      </div>
+      </section>
 
-      {/* Main Story Section */}
-      <div className="section pb-0">
+      {/* Our story: text left, framed image right */}
+      <section className="kw-section">
         <div className="container">
-          <div className="row text-left mb-5 justify-content-between align-items-center">
-            <div className="col-lg-5 mb-4 mb-lg-0">
-              <h2 className="font-weight-bold heading text-primary mb-4" data-aos="fade-up">
-                Your Trusted Partner in Kenyan Real Estate
-              </h2>
-              <p className="text-black-50" data-aos="fade-up" data-aos-delay="100">
-                Headquartered in Nairobi, Kwarko helps clients navigate the dynamic property landscape across Kenya — 
-                from coastal apartments in Nyali to highland plots in Nakuru and premier suburbs like Karen and Kilimani.
+          <div className="row align-items-center g-5">
+            <div className="col-lg-6" data-aos="fade-up">
+              <span className="kw-eyebrow">Our story</span>
+              <h2 className="kw-title">Built for how rentals really run</h2>
+              <p className="kw-lead">
+                Kwarko started in Nakuru with a simple frustration: owners chasing rent they can&apos;t see, caretakers
+                juggling M-Pesa messages and paper receipts, and tenants whose repair requests disappear into a phone
+                call.
               </p>
-              <p className="text-black-50" data-aos="fade-up" data-aos-delay="200">
-                We believe that clear communication and realistic timelines are paramount. Whether you are finding a family home 
-                or selecting letting units, we align properties accurately with your budget in Kenyan Shillings.
+              <p className="kw-lead">
+                So we built one app for all three. Owners see who has paid across every property. Caretakers handle
+                readings, notices and repairs from one screen. Tenants see exactly what they owe, pay by M-Pesa and
+                track every issue until it&apos;s fixed.
               </p>
             </div>
-            <div className="col-lg-6">
-              <div className="bg-light p-4 p-md-5 rounded" data-aos="fade-up" data-aos-delay="300">
-                <h3 className="h5 font-weight-bold text-primary mb-3">Navigating Due Diligence Together</h3>
-                <p className="text-black-50 small">
-                  Integrity matters in land and housing markets. We proactively walk you through standard stamp duty, 
-                  land rent disclosures, and coordinate trusted advocate referrals. 
-                </p>
-                <p className="text-black-50 small mb-0">
-                  Understanding hidden operational costs before signing protects your investment. To respect your busy 
-                  schedule, the majority of our standard viewings are conveniently organized after work hours and on Saturdays.
-                </p>
+            <div className="col-lg-6" data-aos="fade-up" data-aos-delay="150">
+              <div className="kw-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/hero_bg_1.jpg" alt="Interior of a home managed with Kwarko" loading="lazy" />
               </div>
             </div>
+          </div>
+
+          <div className="kw-callout mt-5" data-aos="fade-up">
+            <h3>A tool for your property, not a middleman for your money</h3>
+            <p>
+              Rent goes directly from tenant to owner. Kwarko reads the payment, matches it to the unit and updates
+              everyone — no float, no delays, no extra account to trust. Every repair gets a ticket and a status,
+              every notice reaches every tenant, and every owner gets a clear monthly statement of income and expenses.
+            </p>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Core Pillars / Values Section */}
-      <div className="section bg-light">
+      {/* What guides us: icon grid */}
+      <section className="kw-section kw-sand">
         <div className="container">
-          <div className="row justify-content-center text-center mb-5">
-            <div className="col-lg-6">
-              <h2 className="font-weight-bold heading text-primary mb-3">Our Core Pillars</h2>
-              <p className="text-black-50">The values guiding every handshake, property tour, and closing transaction.</p>
-            </div>
+          <div className="text-center mx-auto mb-5" style={{ maxWidth: 640 }}>
+            <span className="kw-eyebrow">What guides us</span>
+            <h2 className="kw-title">Three promises behind every feature</h2>
           </div>
-          <div className="row">
-            <div className="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-              <div className="box-feature bg-white p-4 h-100 rounded shadow-sm border-0">
-                <span className="flaticon-house mb-3 d-block text-primary fs-2" />
-                <h3 className="h5 font-weight-bold text-black mb-3">Radical Transparency</h3>
-                <p className="text-black-50 small mb-0">
-                  No artificial markups or unverified pricing. We present verified local market comparables so you make offers with confidence.
-                </p>
+          <div className="row gy-5">
+            {pillars.map(({ icon: Icon, title, body }, i) => (
+              <div className="col-md-4" key={title} data-aos="fade-up" data-aos-delay={i * 100}>
+                <div className="kw-feature">
+                  <div className="kw-feature-icon">
+                    <Icon strokeWidth={1.4} aria-hidden />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
               </div>
-            </div>
-            <div className="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-              <div className="box-feature bg-white p-4 h-100 rounded shadow-sm border-0">
-                <span className="flaticon-building mb-3 d-block text-primary fs-2" />
-                <h3 className="h5 font-weight-bold text-black mb-3">Rigorous Verification</h3>
-                <p className="text-black-50 small mb-0">
-                  We verify listings and advocate official Ministry of Lands registry searches to filter out encumbrances early in the process.
-                </p>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-4 mx-auto mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="300">
-              <div className="box-feature bg-white p-4 h-100 rounded shadow-sm border-0">
-                <span className="flaticon-house-3 mb-3 d-block text-primary fs-2" />
-                <h3 className="h5 font-weight-bold text-black mb-3">Long-term Relationships</h3>
-                <p className="text-black-50 small mb-0">
-                  Our professional interaction doesn’t expire at property handover. We actively support long-term tenancy management and secondary sales.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Stats/Counter Section to Break Up Prose */}
-      <div className="section section-4">
+      {/* At a glance: navy band */}
+      <section className="kw-section-sm kw-band">
         <div className="container">
-          <div className="row section-counter text-center">
-            <div className="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
-              <div className="counter-wrap mb-4 mb-lg-0">
-                <span className="number d-block h2 text-primary font-weight-bold mb-1">180+</span>
-                <span className="caption text-black-50 small">Verified Active Listings</span>
+          <div className="text-center mx-auto mb-5" style={{ maxWidth: 640 }}>
+            <span className="kw-eyebrow">At a glance</span>
+            <h2 className="kw-title mb-0">Kwarko in four numbers</h2>
+          </div>
+          <div className="row text-center gy-4">
+            {facts.map((f, i) => (
+              <div className="col-6 col-lg-3 kw-stat" key={f.label} data-aos="fade-up" data-aos-delay={i * 80}>
+                <span className="number">{f.value}</span>
+                <span className="caption">{f.label}</span>
               </div>
-            </div>
-            <div className="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
-              <div className="counter-wrap mb-4 mb-lg-0">
-                <span className="number d-block h2 text-primary font-weight-bold mb-1">30+</span>
-                <span className="caption text-black-50 small">Licensed Partner Agents</span>
-              </div>
-            </div>
-            <div className="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
-              <div className="counter-wrap mb-0">
-                <span className="number d-block h2 text-primary font-weight-bold mb-1">8+</span>
-                <span className="caption text-black-50 small">Counties Covered</span>
-              </div>
-            </div>
-            <div className="col-6 col-md-3" data-aos="fade-up" data-aos-delay="400">
-              <div className="counter-wrap mb-0">
-                <span className="number d-block h2 text-primary font-weight-bold mb-1">100%</span>
-                <span className="caption text-black-50 small">Search Due Diligence</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Footer Call to Action */}
-      <div className="section bg-light py-5">
+      {/* Call to action */}
+      <section className="kw-section">
         <div className="container">
-          <div className="row justify-content-center text-center">
-            <div className="col-lg-7 py-4">
-              <h2 className="font-weight-bold heading text-primary mb-3">Ready to Discuss Your Next Space?</h2>
-              <p className="text-black-50 mb-4">
-                Whether listing your development or buying your first residential property, our registered agent network is available to consult.
-              </p>
-              <Link href="/contact" className="btn btn-primary py-3 px-5 rounded ">
-                Contact Our Team
+          <div className="kw-cta" data-aos="fade-up">
+            <div>
+              <span className="kw-eyebrow">Get started</span>
+              <h2 className="kw-title">Ready to stop chasing rent?</h2>
+              <p className="kw-lead mb-0">Book a free demo and we&apos;ll set up your first property with you.</p>
+            </div>
+            <div className="kw-cta-actions">
+              <Link href="/contact" className="btn btn-primary">
+                Book a demo <LuArrowRight className="ms-1" aria-hidden />
               </Link>
+              <a href="tel:+254723817457" className="btn kw-btn-outline">
+                <LuPhone className="me-2" aria-hidden />
+                0723 817 457
+              </a>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

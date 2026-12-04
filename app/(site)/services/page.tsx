@@ -1,203 +1,169 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TestimonialSliderInit } from "@/components/sliders/TestimonialSliderInit";
+import type { IconType } from "react-icons";
+import { LuArrowRight, LuBuilding2, LuKeyRound, LuMegaphone, LuPhone, LuSmartphone } from "react-icons/lu";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Explore premium real estate services with Kwarko across Kenya.",
+  description: "Rental listings and property management for landlords and tenants across Kenya.",
 };
+
+const services: { icon: IconType; title: string; text: string; href: string; cta: string }[] = [
+  {
+    icon: LuKeyRound,
+    title: "Houses to Rent",
+    text: "Single rooms, bedsitters, studios and 1 and 2 bedroom houses in Nakuru, Nairobi, Mombasa, Kisumu and Eldoret, searchable by area and budget.",
+    href: "/properties",
+    cta: "Find a house",
+  },
+  {
+    icon: LuMegaphone,
+    title: "List a Vacancy",
+    text: "Landlords and managers list a vacant unit straight from the portal. It comes down by itself once a tenant moves in.",
+    href: "/signup",
+    cta: "List your house",
+  },
+  {
+    icon: LuBuilding2,
+    title: "Property Management",
+    text: "Units, tenants, leases and repairs for every building, with caretakers and landlords each seeing what they need.",
+    href: "/signup",
+    cta: "Get started",
+  },
+  {
+    icon: LuSmartphone,
+    title: "Rent by M-Pesa",
+    text: "Tenants pay to the landlord's own paybill or till. Kwarko matches each payment to the unit and sends a receipt.",
+    href: "/about",
+    cta: "How it works",
+  },
+];
+
+const reviews = [
+  {
+    name: "James Kariuki",
+    role: "Tenant, Nairobi",
+    quote:
+      "The listing showed the real rent, the deposit and that water was borehole. I called the caretaker, viewed it the next day and there were no surprises.",
+  },
+  {
+    name: "Zawadi Mwadime",
+    role: "Landlord, Kilifi County",
+    quote:
+      "I manage our flats in Mtwapa from abroad. I can see who has paid, approve repairs and list a unit the day it falls vacant.",
+  },
+  {
+    name: "Eric Kiprop",
+    role: "Landlord, Nairobi",
+    quote:
+      "Our tenants pay by M-Pesa and get a receipt straight away. Month-end used to take me a week of calls; now it's done.",
+  },
+];
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2);
+}
 
 export default function ServicesPage() {
   return (
     <>
-      <div className="hero page-inner overlay" style={{ backgroundImage: "url('/images/hero_bg_1.jpg')" }}>
-        <div className="container">
-          <div className="row justify-content-center align-items-center">
-            <div className="col-lg-9 text-center mt-5">
-              <h1 className="heading" data-aos="fade-up">
-                Real Estate Services
-              </h1>
-              <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="200">
-                <ol className="breadcrumb text-center justify-content-center">
-                  <li className="breadcrumb-item">
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li className="breadcrumb-item active text-white-50" aria-current="page">
-                    Services
-                  </li>
-                </ol>
-              </nav>
-            </div>
-          </div>
+      {/* Page hero: centred title + breadcrumb, same as About */}
+      <section className="kw-page-hero kw-page-hero-center" style={{ backgroundImage: "url('/images/hero_bg_1.jpg')" }}>
+        <div className="container text-center">
+          <h1 data-aos="fade-up">Services</h1>
+          <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="150">
+            <ol className="kw-breadcrumb">
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li aria-current="page">Services</li>
+            </ol>
+          </nav>
         </div>
-      </div>
+      </section>
 
-      <div className="section bg-light">
+      {/* What we offer: icon grid */}
+      <section className="kw-section">
         <div className="container">
-          <div className="row">
-            <div className="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-              <div className="box-feature mb-4">
-                <span className="flaticon-house mb-4 d-block" />
-                <h3 className="text-black mb-3 font-weight-bold">Quality Properties</h3>
-                <p className="text-black-50">
-                  Curated apartments, townhouses, and standalone homes in Nairobi, Mombasa, Kisumu, Nakuru, and
-                  fast-growing satellite towns.
-                </p>
-                <p>
-                  <Link href="/properties" className="learn-more">
-                    Browse stock
+          <div className="text-center mx-auto mb-5" style={{ maxWidth: 640 }}>
+            <span className="kw-eyebrow">What we offer</span>
+            <h2 className="kw-title">For tenants looking and landlords letting</h2>
+          </div>
+          <div className="row gy-5">
+            {services.map(({ icon: Icon, title, text, href, cta }, i) => (
+              <div className="col-md-6 col-lg-3" key={title} data-aos="fade-up" data-aos-delay={i * 80}>
+                <div className="kw-feature">
+                  <div className="kw-feature-icon">
+                    <Icon strokeWidth={1.4} aria-hidden />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <Link href={href} className="kw-feature-link">
+                    {cta} <LuArrowRight aria-hidden />
                   </Link>
-                </p>
+                </div>
               </div>
-            </div>
-            <div className="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-              <div className="box-feature mb-4">
-                <span className="flaticon-house-2 mb-4 d-block-3" />
-                <h3 className="text-black mb-3 font-weight-bold">Top Rated Agent</h3>
-                <p className="text-black-50">
-                  Connect with experienced agents who are committed to guiding you through every step of your real estate
-                  journey.
-                </p>
-                <p>
-                  <Link href="/contact" className="learn-more">
-                    Meet agents
-                  </Link>
-                </p>
-              </div>
-            </div>
-            <div className="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
-              <div className="box-feature mb-4">
-                <span className="flaticon-building mb-4 d-block" />
-                <h3 className="text-black mb-3 font-weight-bold">Property for Sale</h3>
-                <p className="text-black-50">
-                  Freehold and leasehold stock with indicative price ranges in Kenyan shillings, plus guidance on
-                  financing with SACCOs and banks you already use.
-                </p>
-                <p>
-                  <Link href="/properties" className="learn-more">
-                    See sales
-                  </Link>
-                </p>
-              </div>
-            </div>
-            <div className="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="600">
-              <div className="box-feature mb-4">
-                <span className="flaticon-house-3 mb-4 d-block-1" />
-                <h3 className="text-black mb-3 font-weight-bold">House for Sale</h3>
-                <p className="text-black-50">
-                  Bungalows, maisonettes, and gated-community units in Kiambu, Machakos, and Kajiado counties — ideal
-                  when you outgrow a rental in the city.
-                </p>
-                <p>
-                  <Link href="/properties" className="learn-more">
-                    House listings
-                  </Link>
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="section sec-testimonials">
+      {/* Customer reviews */}
+      <section className="kw-section kw-sand">
         <div className="container">
-          <div className="row mb-5 align-items-center">
-            <div className="col-md-6">
-              <h2 className="font-weight-bold heading text-primary mb-4 mb-md-0">Customer Reviews</h2>
-            </div>
-            <div className="col-md-6 text-md-end">
-              <div id="testimonial-nav">
-                <span className="prev" data-controls="prev">
-                  Prev
-                </span>
-                <span className="next" data-controls="next">
-                  Next
-                </span>
-              </div>
-            </div>
+          <div className="text-center mx-auto mb-5" style={{ maxWidth: 640 }}>
+            <span className="kw-eyebrow">Testimonials</span>
+            <h2 className="kw-title">Customer reviews</h2>
           </div>
-          <div className="testimonial-slider-wrap">
-            <div className="testimonial-slider">
-              <div className="item">
-                <div className="testimonial">
-                  {/* Clean User Icon Placeholder */}
-                  <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style={{ width: '80px', height: '80px', color: '#6c757d' }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
-                      <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
-                    </svg>
-                  </div>
-                  <div className="rate">
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                  </div>
-                  <h3 className="h5 text-primary mb-4">James Kariuki</h3>
-                  <blockquote>
-                    <p>
-                      &ldquo;Kwarko helped us compare two apartments in South C. They were upfront about service charges
-                      and borehole water — no surprises at handover.&rdquo;
-                    </p>
-                  </blockquote>
-                  <p className="text-black-50">Buyer, Nairobi</p>
-                </div>
+          <div className="row g-4">
+            {reviews.map((t, i) => (
+              <div className="col-lg-4" key={t.name} data-aos="fade-up" data-aos-delay={i * 100}>
+                <figure className="kw-quote m-0">
+                  <span className="kw-quote-mark" aria-hidden>
+                    &ldquo;
+                  </span>
+                  <blockquote>{t.quote}</blockquote>
+                  <figcaption className="kw-quote-who">
+                    <span className="kw-avatar" aria-hidden>
+                      {initials(t.name)}
+                    </span>
+                    <span>
+                      <strong>{t.name}</strong>
+                      <span>{t.role}</span>
+                    </span>
+                  </figcaption>
+                </figure>
               </div>
-              <div className="item">
-                <div className="testimonial">
-                  {/* Clean User Icon Placeholder */}
-                  <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style={{ width: '80px', height: '80px', color: '#6c757d' }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
-                      <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
-                    </svg>
-                  </div>
-                  <div className="rate">
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                  </div>
-                  <h3 className="h5 text-primary mb-4">Zawadi Mwadime</h3>
-                  <blockquote>
-                    <p>
-                      &ldquo;We sold our parents&rsquo; home in Mtwapa while living abroad. Video walk-throughs and a
-                      local lawyer introduction made it manageable.&rdquo;
-                    </p>
-                  </blockquote>
-                  <p className="text-black-50">Seller, Kilifi County</p>
-                </div>
-              </div>
-              <div className="item">
-                <div className="testimonial">
-                  {/* Clean User Icon Placeholder */}
-                  <div className="d-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style={{ width: '80px', height: '80px', color: '#6c757d' }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" className="bi bi-person-fill" viewBox="0 0 16 16">
-                      <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
-                    </svg>
-                  </div>
-                  <div className="rate">
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                    <span className="icon-star text-warning" />
-                  </div>
-                  <h3 className="h5 text-primary mb-4">Eric Kiprop</h3>
-                  <blockquote>
-                    <p>
-                      &ldquo;I leased warehouse space along Outering Road. Kwarko coordinated with the landlord&rsquo;s
-                      facility team and we moved in on schedule.&rdquo;
-                    </p>
-                  </blockquote>
-                  <p className="text-black-50">SME owner, Nairobi</p>
-                </div>
-              </div>
-            </div>
-            <TestimonialSliderInit />
+            ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Call to action */}
+      <section className="kw-section">
+        <div className="container">
+          <div className="kw-cta" data-aos="fade-up">
+            <div>
+              <span className="kw-eyebrow">Get started</span>
+              <h2 className="kw-title">Looking for a house, or have one to let?</h2>
+              <p className="kw-lead mb-0">Browse vacant houses now, or tell us about your building and we&apos;ll get back to you within one working day.</p>
+            </div>
+            <div className="kw-cta-actions">
+              <Link href="/properties" className="btn btn-primary">
+                Find a house <LuArrowRight className="ms-1" aria-hidden />
+              </Link>
+              <a href="tel:+254723817457" className="btn kw-btn-outline">
+                <LuPhone className="me-2" aria-hidden />
+                0723 817 457
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

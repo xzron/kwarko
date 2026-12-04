@@ -1,81 +1,163 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { featuredListings } from "@/lib/listings";
+import { LuSearchX } from "react-icons/lu";
+import { ListingCard } from "@/components/ListingCard";
+import { LoadingSubmit } from "@/components/LoadingSubmit";
+import { filterListings, RENTAL_TYPES, towns, type ListingFilters } from "@/lib/listings";
+import { unitTypeLabel } from "@/lib/units";
 
 export const metadata: Metadata = {
-  title: "Properties",
-  description: "Browse homes, apartments, and land for sale and to let across Kenya on Kwarko.",
+  title: "Houses to rent",
+  description:
+    "Vacant single rooms, bedsitters, studios and 1 and 2 bedroom houses to rent across Kenya, listed directly by landlords and property managers on Kwarko.",
 };
 
-export default function PropertiesPage() {
-  const grid = [...featuredListings, ...featuredListings.slice(0, 1)];
+const MAX_RENT = [5000, 10000, 15000, 20000, 30000, 50000];
+
+function one(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+/** Same filters as the current URL, with one value changed (used by the unit-type chips). */
+function hrefWith(filters: ListingFilters, key: keyof ListingFilters, value: string | undefined) {
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries({ ...filters, [key]: value })) if (v) params.set(k, v);
+  const qs = params.toString();
+  return qs ? `/properties?${qs}` : "/properties";
+}
+
+export default async function PropertiesPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
+  const filters: ListingFilters = { q: one(sp.q), town: one(sp.town), type: one(sp.type), max: one(sp.max) };
+  const results = filterListings(filters);
+  const filtered = Object.values(filters).some(Boolean);
+
   return (
     <>
-      <div className="hero page-inner overlay" style={{ backgroundImage: "url('/images/hero_bg_1.jpg')" }}>
-        <div className="container">
-          <div className="row justify-content-center align-items-center">
-            <div className="col-lg-9 text-center mt-5">
-              <h1 className="heading" data-aos="fade-up">
-                Properties
-              </h1>
-              <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="200">
-                <ol className="breadcrumb text-center justify-content-center">
-                  <li className="breadcrumb-item">
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li className="breadcrumb-item active text-white-50" aria-current="page">
-                    Properties
-                  </li>
-                </ol>
-              </nav>
-            </div>
-          </div>
+      <section className="kw-page-hero kw-page-hero-center" style={{ backgroundImage: "url('/images/hero_bg_1.jpg')" }}>
+        <div className="container text-center">
+          <h1 data-aos="fade-up">Houses to rent</h1>
+          <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="150">
+            <ol className="kw-breadcrumb">
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li aria-current="page">Houses to rent</li>
+            </ol>
+          </nav>
         </div>
-      </div>
+      </section>
 
-      <div className="section section-properties">
+      <section className="kw-section-sm">
         <div className="container">
-          <div className="row mb-5 align-items-center">
-            <div className="col-lg-6 text-center mx-auto">
-              <h2 className="font-weight-bold text-primary heading">Featured Properties</h2>
+          <form action="/properties" className="kw-filters" role="search">
+            <div className="kw-filter kw-filter-grow">
+              <label htmlFor="f-q">Area or estate</label>
+              <input id="f-q" name="q" defaultValue={filters.q ?? ""} placeholder="e.g. Milimani, Roysambu" />
             </div>
-          </div>
-          <div className="row">
-            {grid.map((p, i) => (
-              <div className="col-xs-12 col-sm-6 col-md-6 col-lg-4" key={`${p.title}-${i}`}>
-                <div className="property-item mb-30">
-                  <Link href="/property" className="img">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.image} alt="" className="img-fluid" />
-                  </Link>
-                  <div className="property-content">
-                    <div className="price mb-2">
-                      <span>{p.price}</span>
-                    </div>
-                    <div>
-                      <span className="d-block mb-2 text-black-50">{p.title}</span>
-                      <span className="city d-block mb-3">{p.city}</span>
-                      <div className="specs d-flex mb-4">
-                        <span className="d-block d-flex align-items-center me-3">
-                          <span className="icon-bed me-2" />
-                          <span className="caption">2 beds</span>
-                        </span>
-                        <span className="d-block d-flex align-items-center">
-                          <span className="icon-bath me-2" />
-                          <span className="caption">2 baths</span>
-                        </span>
-                      </div>
-                      <Link href="/property" className="btn btn-primary py-2 px-3">
-                        See details
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="kw-filter">
+              <label htmlFor="f-town">Town</label>
+              <select id="f-town" name="town" defaultValue={filters.town ?? ""}>
+                <option value="">Any town</option>
+                {towns.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="kw-filter">
+              <label htmlFor="f-type">House type</label>
+              <select id="f-type" name="type" defaultValue={filters.type ?? ""}>
+                <option value="">Any type</option>
+                {RENTAL_TYPES.map((t) => (
+                  <option key={t} value={t}>
+                    {unitTypeLabel(t, "label")}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="kw-filter">
+              <label htmlFor="f-max">Max rent</label>
+              <select id="f-max" name="max" defaultValue={filters.max ?? ""}>
+                <option value="">Any rent</option>
+                {MAX_RENT.map((m) => (
+                  <option key={m} value={m}>
+                    KSh {m.toLocaleString("en-KE")}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <LoadingSubmit loadingText="Searching…">Search</LoadingSubmit>
+          </form>
+
+          <div className="kw-chips" aria-label="House type">
+            <Link href={hrefWith(filters, "type", undefined)} className={!filters.type ? "active" : ""}>
+              All
+            </Link>
+            {RENTAL_TYPES.map((t) => (
+              <Link key={t} href={hrefWith(filters, "type", t)} className={filters.type === t ? "active" : ""}>
+                {unitTypeLabel(t, "label")}
+              </Link>
             ))}
           </div>
+
+          <p className="kw-results-count">
+            {results.length} {results.length === 1 ? "house" : "houses"} available
+            {filtered && (
+              <>
+                {" · "}
+                <Link href="/properties">Clear filters</Link>
+              </>
+            )}
+          </p>
+
+          {results.length === 0 ? (
+            <div className="kw-empty">
+              <LuSearchX size={36} aria-hidden />
+              <h3>No vacant houses match</h3>
+              <p>Try another area or a higher rent. New houses are listed as soon as they fall vacant.</p>
+              <Link href="/properties" className="btn kw-btn-outline">
+                See all houses
+              </Link>
+            </div>
+          ) : (
+            <div className="row g-4">
+              {results.map((l) => (
+                <div className="col-md-6 col-lg-4" key={l.id}>
+                  <ListingCard listing={l} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
+      </section>
+
+      <section className="kw-section-sm pt-0">
+        <div className="container">
+          <div className="kw-cta">
+            <div>
+              <span className="kw-eyebrow">Landlords</span>
+              <h2 className="kw-title">Have a vacant house?</h2>
+              <p className="kw-lead mb-0">
+                List it from your Kwarko portal in a minute. It comes off this page as soon as a tenant moves in.
+              </p>
+            </div>
+            <div className="kw-cta-actions">
+              <Link href="/signup" className="btn btn-primary">
+                List your house
+              </Link>
+              <Link href="/login" className="btn kw-btn-outline">
+                Sign in
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

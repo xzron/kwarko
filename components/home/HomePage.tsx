@@ -3,52 +3,51 @@ import type { IconType } from "react-icons";
 import {
   LuArrowRight,
   LuBadgeCheck,
-  LuBath,
-  LuBedDouble,
+  LuBell,
   LuBuilding2,
   LuCircleCheck,
+  LuDoorOpen,
   LuFileText,
   LuHandshake,
-  LuHouse,
   LuKeyRound,
-  LuMap,
   LuMapPin,
   LuMail,
+  LuMegaphone,
   LuPhone,
-  LuScale,
   LuShieldCheck,
   LuSmartphone,
-  LuTag,
   LuWrench,
 } from "react-icons/lu";
 import { FaInstagram, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
-import { featuredListings } from "@/lib/listings";
+import { listings } from "@/lib/listings";
+import { ListingCard } from "@/components/ListingCard";
+import { LoadingSubmit } from "@/components/LoadingSubmit";
 
 type Feature = { icon: IconType; title: string; text: string };
 
 const services: Feature[] = [
-  { icon: LuHouse, title: "Buy a Home", text: "Verified apartments, maisonettes and townhouses with clear pricing." },
-  { icon: LuKeyRound, title: "Rent", text: "Furnished and unfurnished lets, with honest photos and real availability." },
-  { icon: LuTag, title: "Sell", text: "Photos, listing and buyer viewings handled for you, start to finish." },
-  { icon: LuMap, title: "Land & Plots", text: "Plots in growth corridors, with help on searches and title checks." },
-  { icon: LuBuilding2, title: "Property Management", text: "We find tenants, collect rent and look after the building for you." },
+  { icon: LuKeyRound, title: "Find a House", text: "Single rooms to 2 bedrooms, searchable by area, with real rent and availability." },
+  { icon: LuMegaphone, title: "List a Vacancy", text: "Landlords list a vacant unit in a minute and take it down when a tenant moves in." },
+  { icon: LuDoorOpen, title: "Move-ins Made Easy", text: "New tenants get their lease, rent account and portal access from day one." },
+  { icon: LuBuilding2, title: "Property Management", text: "Units, tenants, rent and repairs for every building, in one place." },
   { icon: LuSmartphone, title: "Rent by M-Pesa", text: "Tenants pay online and get a receipt the moment the payment lands." },
   { icon: LuWrench, title: "Repairs Tracked", text: "Tenants report issues and follow every step until the job is done." },
   { icon: LuFileText, title: "Leases & Records", text: "Leases, invoices and receipts kept in one place for everyone." },
+  { icon: LuBell, title: "Notices to Tenants", text: "Water cuts, rent reminders and building news reach every tenant at once." },
 ];
 
 const reasons: Feature[] = [
-  { icon: LuBadgeCheck, title: "Verified Listings", text: "Every home is visited and checked before it goes live, so what you see is what you get." },
-  { icon: LuScale, title: "Due Diligence", text: "We work with reputable advocates and encourage land searches before you commit." },
-  { icon: LuHandshake, title: "Agents Who Know the Area", text: "Local agents who know pricing, schools and commute times in their neighbourhoods." },
+  { icon: LuBadgeCheck, title: "Only Real Vacancies", text: "Listings come from the building's own records, so a house disappears the day it's taken." },
+  { icon: LuHandshake, title: "Straight to the Landlord", text: "Talk directly to the landlord or caretaker. No agents in between, no viewing fees." },
+  { icon: LuMapPin, title: "Search by Area", text: "Find houses in the estate you want, from Milimani to Roysambu, within your budget." },
   { icon: LuShieldCheck, title: "Transparent Management", text: "Landlords see rent, arrears and repairs as they happen, not at month end." },
 ];
 
 const stats = [
-  { value: 186, label: "Active listings" },
-  { value: 107, label: "Homes for sale" },
-  { value: 56, label: "To let countrywide" },
-  { value: 32, label: "Licensed agents" },
+  { value: 186, label: "Houses to rent" },
+  { value: 42, label: "Estates covered" },
+  { value: 120, label: "Buildings managed" },
+  { value: 5, label: "Towns" },
 ];
 
 const testimonials = [
@@ -56,7 +55,7 @@ const testimonials = [
     name: "Wanjiku Muthoni",
     role: "Teacher, Nairobi",
     quote:
-      "We bought our first apartment in Kilimani through Kwarko. Viewings were punctual, paperwork was explained clearly, and we felt supported from offer to handover.",
+      "I found a bedsitter in Kilimani on Kwarko and called the caretaker straight from the listing. I viewed it the same evening and moved in that weekend.",
   },
   {
     name: "David Ochieng",
@@ -66,9 +65,9 @@ const testimonials = [
   },
   {
     name: "Amina Hassan",
-    role: "Small business owner, Mombasa",
+    role: "Landlord, Mombasa",
     quote:
-      "Selling our family home in Mombasa felt daunting. The team handled photos, listings, and buyer visits, and we closed in under two months.",
+      "When a unit falls vacant I list it from my phone. It comes off the site once the new tenant is moved in, so I never get calls for houses that are taken.",
   },
 ];
 
@@ -88,9 +87,6 @@ export function HomePage() {
       {/* Hero: full-bleed photo fading into navy, headline left, intro + search right */}
       <section className="kw-hero" style={{ backgroundImage: "url('/images/hero_bg_2.jpg')" }}>
         <div className="container">
-          <span className="kw-eyebrow" data-aos="fade-up">
-            Homes &amp; land across Kenya
-          </span>
           <div className="row align-items-end g-5">
             <div className="col-lg-6" data-aos="fade-up">
               <h1>
@@ -99,19 +95,17 @@ export function HomePage() {
             </div>
             <div className="col-lg-6" data-aos="fade-up" data-aos-delay="150">
               <p>
-                Buy, rent or sell with agents who know the neighbourhood. Landlords get rent collection, repairs and
-                records handled in one place.
+                Vacant houses listed directly by landlords, from single rooms to 2 bedrooms. Search your area and call
+                the landlord or caretaker straight away.
               </p>
               <form action="/properties" className="kw-search" role="search">
                 <input
                   type="text"
                   name="q"
-                  aria-label="Search by city or estate"
-                  placeholder="City or estate, e.g. Westlands"
+                  aria-label="Search by area or estate"
+                  placeholder="Area or estate, e.g. Milimani"
                 />
-                <button type="submit" className="btn btn-primary">
-                  Search
-                </button>
+                <LoadingSubmit loadingText="Searching…">Search</LoadingSubmit>
               </form>
               <div className="kw-hero-tags">
                 {popularAreas.map((area) => (
@@ -130,40 +124,19 @@ export function HomePage() {
         <div className="container">
           <div className="row align-items-end mb-5">
             <div className="col-lg-7">
-              <span className="kw-eyebrow">Featured</span>
-              <h2 className="kw-title mb-0">Popular properties</h2>
+              <span className="kw-eyebrow">Vacant now</span>
+              <h2 className="kw-title mb-0">Houses to rent</h2>
             </div>
             <div className="col-lg-5 text-lg-end mt-4 mt-lg-0">
-              <Link href="/properties" className="btn kw-btn-outline">
-                View all properties <LuArrowRight className="ms-1" aria-hidden />
+              <Link href="/properties" className="btn kw-btn-plain">
+                View all houses <LuArrowRight className="ms-1" aria-hidden />
               </Link>
             </div>
           </div>
           <div className="row g-4">
-            {featuredListings.slice(0, 6).map((p, i) => (
-              <div className="col-md-6 col-lg-4" key={p.title} data-aos="fade-up" data-aos-delay={(i % 3) * 100}>
-                <Link href="/property" className="kw-card">
-                  <div className="kw-card-img">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.image} alt={p.title} loading="lazy" />
-                  </div>
-                  <div className="kw-card-body">
-                    <div className="kw-card-price">{p.price}</div>
-                    <div className="kw-card-title">{p.title}</div>
-                    <div className="kw-card-city">
-                      <LuMapPin className="me-1" aria-hidden />
-                      {p.city}
-                    </div>
-                    <div className="kw-card-specs">
-                      <span>
-                        <LuBedDouble aria-hidden /> 2 beds
-                      </span>
-                      <span>
-                        <LuBath aria-hidden /> 2 baths
-                      </span>
-                    </div>
-                  </div>
-                </Link>
+            {listings.slice(0, 6).map((l, i) => (
+              <div className="col-md-6 col-lg-4" key={l.id} data-aos="fade-up" data-aos-delay={(i % 3) * 100}>
+                <ListingCard listing={l} />
               </div>
             ))}
           </div>
@@ -175,7 +148,7 @@ export function HomePage() {
         <div className="container">
           <div className="text-center mx-auto mb-5" style={{ maxWidth: 640 }}>
             <span className="kw-eyebrow">What we do</span>
-            <h2 className="kw-title">Everything property, in one place</h2>
+            <h2 className="kw-title">Renting, from vacancy to move-in</h2>
           </div>
           <div className="row gy-5">
             {services.map(({ icon: Icon, title, text }, i) => (
@@ -201,10 +174,13 @@ export function HomePage() {
               <span className="kw-eyebrow">For landlords</span>
               <h2 className="kw-title">Your building, managed without the back-and-forth</h2>
               <p className="kw-lead">
-                Hand us the keys and follow everything from your phone. Your tenants pay rent and report repairs in
-                the Kwarko portal, and you see every shilling and every job as it happens.
+                List vacant units for tenants to find, then run the building from your phone. Tenants pay rent and
+                report repairs in the Kwarko portal, and you see every shilling and every job as it happens.
               </p>
               <ul className="kw-checks">
+                <li>
+                  <LuCircleCheck size={20} aria-hidden /> List a vacant unit on Kwarko in a minute
+                </li>
                 <li>
                   <LuCircleCheck size={20} aria-hidden /> Rent collected by M-Pesa, with receipts sent automatically
                 </li>
@@ -215,8 +191,8 @@ export function HomePage() {
                   <LuCircleCheck size={20} aria-hidden /> Leases, invoices and arrears in one dashboard
                 </li>
               </ul>
-              <Link href="/contact" className="btn btn-primary">
-                Talk to us about management
+              <Link href="/signup" className="btn btn-primary">
+                List your property
               </Link>
             </div>
             <div className="col-lg-6" data-aos="fade-up" data-aos-delay="150">
@@ -234,7 +210,7 @@ export function HomePage() {
         <div className="container">
           <div className="text-center mx-auto mb-5" style={{ maxWidth: 640 }}>
             <span className="kw-eyebrow">Why Kwarko</span>
-            <h2 className="kw-title">Property, done honestly</h2>
+            <h2 className="kw-title">Renting, done honestly</h2>
           </div>
           <div className="row gy-5">
             {reasons.map(({ icon: Icon, title, text }, i) => (
@@ -303,25 +279,25 @@ export function HomePage() {
         />
         <div className="kw-contact-body">
           <span className="kw-eyebrow">Get in touch</span>
-          <h2 className="kw-title">Let&apos;s find the right place for you</h2>
+          <h2 className="kw-title">Need help finding a house?</h2>
           <p className="kw-lead mb-4">
-            Looking to buy, rent, sell or hand over a building? Call, write, or book a viewing, and an agent will get
-            back to you within one working day.
+            Tell us the area and budget you have in mind, or ask about listing your own building. We&apos;ll get back
+            to you within one working day.
           </p>
           <div className="kw-contact-row">
             <LuPhone size={24} aria-hidden />
-            <a href="tel:+254706000890">+254 706 000 890</a>
+            <a href="tel:+254723817457">+254 723 817 457</a>
           </div>
           <div className="kw-contact-row">
             <LuMail size={24} aria-hidden />
-            <a href="mailto:info@kwarko.com">info@kwarko.com</a>
+            <a href="mailto:support@kwarko.co.ke">support@kwarko.co.ke</a>
           </div>
           <div className="kw-contact-row small">
             <LuMapPin size={22} aria-hidden />
-            2nd Floor, International House, Mama Ngina Street, Nairobi
+            Nakuru, Kenya
           </div>
           <div className="kw-social">
-            <a href="https://wa.me/254706000890" aria-label="WhatsApp">
+            <a href="https://wa.me/254723817457" aria-label="WhatsApp">
               <FaWhatsapp />
             </a>
             <a href="https://instagram.com" aria-label="Instagram">
@@ -330,11 +306,6 @@ export function HomePage() {
             <a href="https://twitter.com" aria-label="X / Twitter">
               <FaXTwitter />
             </a>
-          </div>
-          <div className="mt-4">
-            <Link href="/contact" className="btn btn-primary">
-              Book a viewing
-            </Link>
           </div>
         </div>
       </section>

@@ -30,6 +30,7 @@ import { balanceText } from "@/lib/billing";
 import { formatKenyanPhone } from "@/lib/phone";
 import { RecordPaymentToggle } from "./Payments";
 import { Badge, buttonClass, cx, Field, inputClass } from "./ui";
+import { SubmitButton } from "./SubmitButton";
 
 export type Person = { name: string; email: string; phone: string | null };
 export type TenantRecord = {
@@ -125,7 +126,7 @@ export function AddTenantForm({ propertyId, unitId, defaultRent, onCancel }: {
   defaultRent: number | null;
   onCancel: () => void;
 }) {
-  const [state, action, pending] = useActionState(addTenant, undefined);
+  const [state, action] = useActionState(addTenant, undefined);
   const [portal, setPortal] = useState(false);
 
   if (state?.ok) {
@@ -210,10 +211,9 @@ export function AddTenantForm({ propertyId, unitId, defaultRent, onCancel }: {
 
       <Message state={state} />
       <div className="flex gap-2">
-        <button className={buttonClass.primary} disabled={pending}>
-          <LuUserPlus size={16} />
-          {pending ? "Saving…" : "Move in"}
-        </button>
+        <SubmitButton className={buttonClass.primary} icon={<LuUserPlus size={16} />} pendingLabel="Saving…">
+          Move in
+        </SubmitButton>
         <button type="button" onClick={onCancel} className={buttonClass.ghost}>
           <LuX size={16} /> Cancel
         </button>
@@ -225,8 +225,8 @@ export function AddTenantForm({ propertyId, unitId, defaultRent, onCancel }: {
 /** Portal status for a tenant: on the portal, invite pending, or an inline invite form. */
 function TenantPortal({ propertyId, tenant }: { propertyId: string; tenant: TenantRecord }) {
   const [open, setOpen] = useState(false);
-  const [state, action, pending] = useActionState(inviteTenantToPortal, undefined);
-  const [cancelState, cancel, cancelling] = useActionState(cancelInvitation, undefined);
+  const [state, action] = useActionState(inviteTenantToPortal, undefined);
+  const [cancelState, cancel] = useActionState(cancelInvitation, undefined);
 
   if (tenant.hasPortal) {
     return (
@@ -253,9 +253,9 @@ function TenantPortal({ propertyId, tenant }: { propertyId: string; tenant: Tena
         <form action={cancel}>
           <PropertyFields propertyId={propertyId} />
           <input type="hidden" name="invitation_id" value={tenant.portalInvite.id} />
-          <button disabled={cancelling} className="text-xs font-semibold text-ink-soft hover:text-clay-600 disabled:opacity-50">
-            {cancelling ? "Cancelling…" : "Cancel invite"}
-          </button>
+          <SubmitButton spinnerSize={12} pendingLabel="Cancelling…" className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-soft hover:text-clay-600 disabled:opacity-50">
+            Cancel invite
+          </SubmitButton>
         </form>
         {cancelState?.error && <Message state={cancelState} />}
       </div>
@@ -286,9 +286,9 @@ function TenantPortal({ propertyId, tenant }: { propertyId: string; tenant: Tena
         aria-label="Tenant email for portal access"
         className={cx(small, "w-60 bg-white")}
       />
-      <button className={cx(buttonClass.primary, "px-4 py-2 text-xs")} disabled={pending}>
-        {pending ? "Sending…" : "Invite"}
-      </button>
+      <SubmitButton className={cx(buttonClass.primary, "px-4 py-2 text-xs")} spinnerSize={12} pendingLabel="Sending…">
+        Invite
+      </SubmitButton>
       <button type="button" onClick={() => setOpen(false)} className={cx(buttonClass.ghost, "px-3 py-2 text-xs")}>
         Cancel
       </button>
@@ -307,7 +307,7 @@ export function UnitTenancy({ propertyId, unitId, unitRent, lease, paymentsNeedA
   paymentsNeedApproval?: boolean;
 }) {
   const [adding, setAdding] = useState(false);
-  const [endState, end, ending] = useActionState(endLease, undefined);
+  const [endState, end] = useActionState(endLease, undefined);
 
   if (lease) {
     const t = lease.tenant;
@@ -343,9 +343,9 @@ export function UnitTenancy({ propertyId, unitId, unitRent, lease, paymentsNeedA
             <PropertyFields propertyId={propertyId} />
             <input type="hidden" name="lease_id" value={lease.id} />
             <input type="hidden" name="start_date" value={lease.start_date} />
-            <button disabled={ending} className="text-xs font-semibold text-ink-soft hover:text-clay-600 disabled:opacity-50">
-              {ending ? "Moving out…" : "Move out"}
-            </button>
+            <SubmitButton spinnerSize={12} pendingLabel="Moving out…" className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-soft hover:text-clay-600 disabled:opacity-50">
+              Move out
+            </SubmitButton>
           </form>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -389,7 +389,7 @@ export function UnitTenancy({ propertyId, unitId, unitRent, lease, paymentsNeedA
 /* ------------------------------------------------------------------ people panel */
 
 function InviteMemberForm({ propertyId, canAddManagers }: { propertyId: string; canAddManagers: boolean }) {
-  const [state, action, pending] = useActionState(inviteMember, undefined);
+  const [state, action] = useActionState(inviteMember, undefined);
   return (
     <form action={action} className="flex flex-col gap-3">
       <PropertyFields propertyId={propertyId} />
@@ -407,10 +407,9 @@ function InviteMemberForm({ propertyId, canAddManagers }: { propertyId: string; 
             {canAddManagers && <option value="manager">Manager</option>}
           </select>
         </Field>
-        <button className={buttonClass.primary} disabled={pending}>
-          <LuUserPlus size={16} />
-          {pending ? "Adding…" : "Add"}
-        </button>
+        <SubmitButton className={buttonClass.primary} icon={<LuUserPlus size={16} />} pendingLabel="Adding…">
+          Add
+        </SubmitButton>
       </div>
       <Message state={state} />
       {state?.invitedEmail && <InviteShare email={state.invitedEmail} />}
@@ -419,7 +418,7 @@ function InviteMemberForm({ propertyId, canAddManagers }: { propertyId: string; 
 }
 
 function MemberRow({ member, propertyId, removable }: { member: Member; propertyId: string; removable: boolean }) {
-  const [state, action, pending] = useActionState(removeMember, undefined);
+  const [state, action] = useActionState(removeMember, undefined);
   const { person } = member;
   return (
     <li className="flex flex-col gap-1 py-3">
@@ -445,14 +444,12 @@ function MemberRow({ member, propertyId, removable }: { member: Member; property
           >
             <PropertyFields propertyId={propertyId} />
             <input type="hidden" name="membership_id" value={member.id} />
-            <button
-              disabled={pending}
+            <SubmitButton
               aria-label="Remove"
               title="Remove from property"
+              icon={<LuUserMinus size={16} />}
               className="grid size-9 place-items-center rounded-xl text-ink-soft hover:bg-clay-50 hover:text-clay-600 disabled:opacity-50"
-            >
-              <LuUserMinus size={16} />
-            </button>
+            />
           </form>
         )}
       </div>
@@ -462,7 +459,7 @@ function MemberRow({ member, propertyId, removable }: { member: Member; property
 }
 
 function PendingInviteRow({ invite, propertyId }: { invite: PendingInvite; propertyId: string }) {
-  const [state, action, pending] = useActionState(cancelInvitation, undefined);
+  const [state, action] = useActionState(cancelInvitation, undefined);
   return (
     <li className="flex flex-col gap-1 py-3">
       <div className="flex flex-wrap items-center gap-3">
@@ -475,14 +472,12 @@ function PendingInviteRow({ invite, propertyId }: { invite: PendingInvite; prope
         <form action={action}>
           <PropertyFields propertyId={propertyId} />
           <input type="hidden" name="invitation_id" value={invite.id} />
-          <button
-            disabled={pending}
+          <SubmitButton
             aria-label="Cancel invite"
             title="Cancel invite"
+            icon={<LuX size={16} />}
             className="grid size-9 place-items-center rounded-xl text-ink-soft hover:bg-clay-50 hover:text-clay-600 disabled:opacity-50"
-          >
-            <LuX size={16} />
-          </button>
+          />
         </form>
       </div>
       {state?.error && <Message state={state} />}

@@ -57,6 +57,17 @@ export function Badge({ tone = "sand", children }: { tone?: "sand" | "clay" | "l
   );
 }
 
+/** Small spinning ring in the current text colour. Pair with aria-busy on the button. */
+export function Spinner({ size = 16, className }: { size?: number; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cx("inline-block shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent", className)}
+      style={{ width: size, height: size }}
+    />
+  );
+}
+
 export const buttonClass = {
   primary:
     "inline-flex items-center justify-center gap-2 rounded-full bg-clay-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-clay-600 disabled:cursor-not-allowed disabled:opacity-60",

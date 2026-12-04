@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { LuPlus } from "react-icons/lu";
 import { createOrganization, createProperty } from "@/app/portal/actions";
 import { buttonClass, Field, inputClass } from "./ui";
+import { SubmitButton } from "./SubmitButton";
 
 function FormError({ message }: { message?: string }) {
   if (!message) return null;
@@ -11,22 +12,22 @@ function FormError({ message }: { message?: string }) {
 }
 
 export function CreateOrgForm() {
-  const [state, action, pending] = useActionState(createOrganization, undefined);
+  const [state, action] = useActionState(createOrganization, undefined);
   return (
     <form action={action} className="flex max-w-md flex-col gap-4">
       <Field label="Organisation or agency name" htmlFor="org-name">
         <input id="org-name" name="name" className={inputClass} placeholder="e.g. Baraka Homes" required />
       </Field>
       <FormError message={state?.error} />
-      <button className={`${buttonClass.primary} self-start`} disabled={pending}>
-        {pending ? "Creating…" : "Create organisation"}
-      </button>
+      <SubmitButton className={`${buttonClass.primary} self-start`} pendingLabel="Creating…">
+        Create organisation
+      </SubmitButton>
     </form>
   );
 }
 
 export function CreatePropertyForm({ orgs }: { orgs: { id: string; name: string }[] }) {
-  const [state, action, pending] = useActionState(createProperty, undefined);
+  const [state, action] = useActionState(createProperty, undefined);
   return (
     <form action={action} className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -54,10 +55,9 @@ export function CreatePropertyForm({ orgs }: { orgs: { id: string; name: string 
         </Field>
       </div>
       <FormError message={state?.error} />
-      <button className={`${buttonClass.primary} self-start`} disabled={pending}>
-        <LuPlus size={16} />
-        {pending ? "Adding…" : "Add property"}
-      </button>
+      <SubmitButton className={`${buttonClass.primary} self-start`} icon={<LuPlus size={16} />} pendingLabel="Adding…">
+        Add property
+      </SubmitButton>
     </form>
   );
 }

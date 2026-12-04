@@ -18,16 +18,16 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kwarko.co.ke"),
   title: {
-    default: "Kwarko — Kenya homes & land",
+    default: "Kwarko — houses to rent & property management in Kenya",
     template: "%s | Kwarko",
   },
   description:
-    "Kwarko helps you buy, sell, and rent homes and land across Kenya — from Nairobi and Mombasa to Kisumu, Nakuru, and beyond.",
+    "Find vacant houses to rent across Kenya, listed directly by landlords, and manage rental properties, tenants, rent and repairs with Kwarko.",
   keywords: [
-    "Kenya real estate",
-    "Nairobi property",
-    "Mombasa homes",
-    "land for sale Kenya",
+    "houses to rent Kenya",
+    "bedsitters to let",
+    "property management Kenya",
+    "rent collection M-Pesa",
     "Kwarko",
   ],
 };

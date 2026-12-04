@@ -135,27 +135,28 @@ export function SiteNav() {
                     pathname.startsWith("/properties") || pathname.startsWith("/property") ? " active" : ""
                   }`}
                 >
-                  <Link href="/properties">Properties</Link>
+                  <Link href="/properties">Rentals</Link>
                   <ul className="dropdown">
                     <li>
-                      <Link href="/properties">Buy</Link>
+                      <Link href="/properties">All houses</Link>
                     </li>
                     <li>
-                      <Link href="/contact">Sell</Link>
+                      <Link href="/properties?type=single_room">Single rooms</Link>
                     </li>
-                    <li className="has-children">
-                      <Link href="/properties">More</Link>
-                      <ul className="dropdown">
-                        <li>
-                          <Link href="/properties">Rent</Link>
-                        </li>
-                        <li>
-                          <Link href="/contact">Find an agent</Link>
-                        </li>
-                        <li>
-                          <Link href="/contact">Help</Link>
-                        </li>
-                      </ul>
+                    <li>
+                      <Link href="/properties?type=bedsitter">Bedsitters</Link>
+                    </li>
+                    <li>
+                      <Link href="/properties?type=studio">Studios</Link>
+                    </li>
+                    <li>
+                      <Link href="/properties?type=one_bedroom">1 bedroom</Link>
+                    </li>
+                    <li>
+                      <Link href="/properties?type=two_bedroom">2 bedroom</Link>
+                    </li>
+                    <li>
+                      <Link href="/signup">List your house</Link>
                     </li>
                   </ul>
                 </li>

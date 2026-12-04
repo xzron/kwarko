@@ -10,6 +10,7 @@ export function LoginForm() {
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [loading, setLoading] = useState(false);
 
   function togglePw(icon: HTMLElement, input: HTMLInputElement) {
     if (input.type === "password") {
@@ -39,15 +40,24 @@ export function LoginForm() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setMessage(null);
-    if (!validate()) return;
+    if (!validate() || loading) return;
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (error) {
-      setMessage({ type: "err", text: error.message || "Login failed. Check your email and password." });
+    setLoading(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (error) {
+        setMessage({ type: "err", text: error.message || "Login failed. Check your email and password." });
+        setLoading(false);
+        return;
+      }
+    } catch {
+      setMessage({ type: "err", text: "We couldn't reach the server. Check your connection and try again." });
+      setLoading(false);
       return;
     }
-    setMessage({ type: "ok", text: "Signed in successfully." });
+    // Keep the spinner going until the portal has loaded.
+    setMessage({ type: "ok", text: "Signed in. Opening your portal…" });
     const next = new URLSearchParams(window.location.search).get("next");
     // Full page load: the portal uses its own (Tailwind) stylesheet stack.
     window.location.assign(next && next.startsWith("/") && !next.startsWith("//") ? next : "/portal");
@@ -114,7 +124,10 @@ export function LoginForm() {
               </p>
             </div>
             <div className="submitBtn-container">
-              <input type="submit" value="Login" />
+              <button type="submit" disabled={loading} aria-busy={loading || undefined}>
+                {loading && <span className="kw-spinner" aria-hidden />}
+                {loading ? "Logging in…" : "Login"}
+              </button>
             </div>
             <div className="login-statement">
               <p>

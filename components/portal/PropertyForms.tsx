@@ -12,6 +12,7 @@ import {
 import { UNIT_TYPES, unitTypeLabel, type UnitType } from "@/lib/units";
 import { Badge, buttonClass, cx, Field, inputClass } from "./ui";
 import { UnitTenancy, type ActiveLease } from "./Tenancy";
+import { SubmitButton } from "./SubmitButton";
 
 export type UnitStatus = "vacant" | "occupied" | "maintenance";
 export type Unit = {
@@ -56,7 +57,7 @@ function UnitTypeSelect({ id, defaultValue, className }: { id: string; defaultVa
 export function PropertyDetailsForm({ property }: {
   property: { id: string; name: string; city: string | null; address: string | null; account_code: string | null };
 }) {
-  const [state, action, pending] = useActionState(updateProperty, undefined);
+  const [state, action] = useActionState(updateProperty, undefined);
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="property_id" value={property.id} />
@@ -86,9 +87,9 @@ export function PropertyDetailsForm({ property }: {
         <span className="font-semibold text-ink-soft">SUN-A12</span>. Handy when one paybill serves several properties.
       </p>
       <Message state={state} />
-      <button className={`${buttonClass.primary} self-start`} disabled={pending}>
-        {pending ? "Saving…" : "Save details"}
-      </button>
+      <SubmitButton className={`${buttonClass.primary} self-start`} pendingLabel="Saving…">
+        Save details
+      </SubmitButton>
     </form>
   );
 }
@@ -96,7 +97,7 @@ export function PropertyDetailsForm({ property }: {
 /* ------------------------------------------------------------------ */
 
 export function AddUnitsForm({ propertyId }: { propertyId: string }) {
-  const [state, action, pending] = useActionState(createUnits, undefined);
+  const [state, action] = useActionState(createUnits, undefined);
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="property_id" value={propertyId} />
@@ -110,10 +111,9 @@ export function AddUnitsForm({ propertyId }: { propertyId: string }) {
         <Field label="Rent (KES / month)" htmlFor="u-rent">
           <input id="u-rent" name="monthly_rent" inputMode="decimal" placeholder="15,000" className={inputClass} />
         </Field>
-        <button className={buttonClass.primary} disabled={pending}>
-          <LuPlus size={16} />
-          {pending ? "Adding…" : "Add"}
-        </button>
+        <SubmitButton className={buttonClass.primary} icon={<LuPlus size={16} />} pendingLabel="Adding…">
+          Add
+        </SubmitButton>
       </div>
       <p className="text-xs text-ink-faint">
         Tip: type a range like <span className="font-semibold text-ink-soft">A1-A12</span> or{" "}
@@ -134,12 +134,12 @@ export function UnitRow({ unit, propertyId, lease, canEditUnits }: {
   canEditUnits: boolean;
 }) {
   const [editing, setEditing] = useState(false);
-  const [saveState, save, saving] = useActionState(async (prev: ActionState, fd: FormData) => {
+  const [saveState, save] = useActionState(async (prev: ActionState, fd: FormData) => {
     const result = await updateUnit(prev, fd);
     if (result?.ok) setEditing(false);
     return result;
   }, undefined);
-  const [deleteState, remove, deleting] = useActionState(deleteUnit, undefined);
+  const [deleteState, remove] = useActionState(deleteUnit, undefined);
 
   if (editing) {
     return (
@@ -179,9 +179,9 @@ export function UnitRow({ unit, propertyId, lease, canEditUnits }: {
           </div>
           <Message state={saveState?.error ? saveState : undefined} />
           <div className="flex gap-2">
-            <button className={buttonClass.primary} disabled={saving}>
-              {saving ? "Saving…" : "Save"}
-            </button>
+            <SubmitButton className={buttonClass.primary} pendingLabel="Saving…">
+              Save
+            </SubmitButton>
             <button type="button" onClick={() => setEditing(false)} className={buttonClass.ghost}>
               <LuX size={16} /> Cancel
             </button>
@@ -222,17 +222,12 @@ export function UnitRow({ unit, propertyId, lease, canEditUnits }: {
           >
             <input type="hidden" name="unit_id" value={unit.id} />
             <input type="hidden" name="property_id" value={propertyId} />
-            <button
+            <SubmitButton
               aria-label={`Delete unit ${unit.label}`}
               title="Delete"
-              disabled={deleting}
-              className={cx(
-                "grid size-9 place-items-center rounded-xl text-ink-soft hover:bg-clay-50 hover:text-clay-600",
-                deleting && "opacity-50",
-              )}
-            >
-              <LuTrash2 size={16} />
-            </button>
+              icon={<LuTrash2 size={16} />}
+              className="grid size-9 place-items-center rounded-xl text-ink-soft hover:bg-clay-50 hover:text-clay-600 disabled:opacity-50"
+            />
           </form>
         </div>
         )}
